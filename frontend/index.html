@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ts_theme')||'light'}catch(e){}</script>
+<title>TechSelect — выбор конфигурации ПК методом AHP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%231e56a0'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+color-scheme:light;
+--bg0:#f5f7fa;--bg1:#eceff5;
+--surface:#ffffff;--surface2:#f6f8fb;--surface3:#e9edf4;
+--line:#dfe5ee;--line2:#c6d0df;
+--text:#16233b;--muted:#54637d;--faint:#8492a9;
+--primary:#1e56a0;--primary-strong:#174682;--on-primary:#ffffff;
+--amber:#9a5b13;--green:#2f7d46;--red:#b3372f;--violet:#6d5aa8;
+--c1:#2563a8;--c2:#b45309;--c3:#6d5aa8;--c4:#b0447a;--c5:#3d7a4e;--c6:#c2622f;
+--gold:#a8791c;--silver:#6b7a95;--bronze:#a05a2c;
+--track:#dfe6f0;--thumb-border:#ffffff;
+--nav-bg:rgba(255,255,255,.86);--nav-bg-solid:rgba(255,255,255,.97);
+--nav-shadow:0 6px 20px rgba(22,35,59,.07);
+--scrim:rgba(22,35,59,.42);--toast-bg:#ffffff;
+--hover:#eef2f8;--sel-row:rgba(30,86,160,.06);--flash:rgba(30,86,160,.14);
+--shadow:0 1px 2px rgba(22,35,59,.05),0 10px 28px rgba(22,35,59,.07);
+--grid-line:rgba(30,86,160,.05);
+--bg-layers:radial-gradient(900px 520px at 85% -6%,rgba(30,86,160,.07),transparent 60%),radial-gradient(760px 480px at -8% 104%,rgba(109,90,168,.06),transparent 55%),linear-gradient(180deg,#f7f9fc,#f2f5f9);
+--brand-bg:#f2f6fb;
+--win-glow:linear-gradient(135deg,rgba(30,86,160,.10),rgba(109,90,168,.07) 45%,rgba(176,68,122,.06));
+}
+[data-theme="dark"]{
+color-scheme:dark;
+--bg0:#101623;--bg1:#0b101b;
+--surface:#171f2e;--surface2:#1c2536;--surface3:#242f44;
+--line:#2a3549;--line2:#3a4a66;
+--text:#e7ecf5;--muted:#9aa8c0;--faint:#6b7a95;
+--primary:#6ea8dc;--primary-strong:#8fbce6;--on-primary:#0f1520;
+--amber:#d9a05b;--green:#7fb98e;--red:#e08a82;--violet:#a99ad4;
+--c1:#6ea8dc;--c2:#d9a05b;--c3:#a99ad4;--c4:#d488ae;--c5:#7fb98e;--c6:#dd9668;
+--gold:#e0b45c;--silver:#9aa8c0;--bronze:#dd9668;
+--track:#2a3549;--thumb-border:#101623;
+--nav-bg:rgba(16,22,35,.86);--nav-bg-solid:rgba(16,22,35,.97);
+--nav-shadow:0 6px 20px rgba(0,0,0,.35);
+--scrim:rgba(5,8,14,.7);--toast-bg:#1c2536;
+--hover:#212c40;--sel-row:rgba(110,168,220,.07);--flash:rgba(110,168,220,.16);
+--shadow:0 1px 2px rgba(0,0,0,.25),0 12px 30px rgba(0,0,0,.3);
+--grid-line:rgba(110,168,220,.05);
+--bg-layers:radial-gradient(900px 520px at 85% -6%,rgba(110,168,220,.09),transparent 60%),radial-gradient(760px 480px at -8% 104%,rgba(169,154,212,.07),transparent 55%),linear-gradient(180deg,#101623,#0d1320);
+--brand-bg:#141c2b;
+--win-glow:linear-gradient(135deg,rgba(110,168,220,.14),rgba(169,154,212,.10) 45%,rgba(212,136,174,.08));
+}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg0);color:var(--text);min-height:100vh;line-height:1.55;overflow-x:hidden;accent-color:var(--primary);font-size:14.5px}
+::selection{background:color-mix(in srgb,var(--primary) 22%,transparent)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px;border:2px solid var(--bg1)}
+::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--bg1)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
+.hidden{display:none!important}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.dim{color:var(--faint)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bg{position:fixed;inset:0;z-index:-1;background:var(--bg-layers)}
+.bg .grid{position:absolute;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(820px 560px at 50% 12%,#000 20%,transparent 76%);mask-image:radial-gradient(820px 560px at 50% 12%,#000 20%,transparent 76%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:9px;border:1px solid var(--line2);background:var(--surface);color:var(--text);font:600 13.5px "IBM Plex Sans",sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--primary);background:var(--hover)}
+.btn:active{background:var(--surface3)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-strong);border-color:var(--primary-strong)}
+.btn-ghost{background:transparent}
+.btn-icon{padding:8px;border-radius:8px}
+.btn-sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn-big{width:100%;padding:13px;font-size:14.5px;border-radius:10px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn .ic{width:16px;height:16px}
+.spin{width:15px;height:15px;border:2px solid color-mix(in srgb,var(--on-primary) 40%,transparent);border-top-color:var(--on-primary);border-radius:50%;animation:rot .7s linear infinite;flex:none}
+.spin.dark{border-color:color-mix(in srgb,var(--text) 25%,transparent);border-top-color:var(--text)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface2);font:500 11.5px "IBM Plex Mono",monospace;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--surface);font:600 12.5px "IBM Plex Sans",sans-serif;color:var(--muted);cursor:pointer;display:inline-flex;gap:7px;align-items:center;transition:all .15s}
+.chip-btn .ic{width:15px;height:15px}
+.chip-btn:hover{color:var(--text);border-color:var(--primary)}
+.chip-btn.active{color:var(--primary);border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.hint{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--faint);margin-top:10px}
+.hint .ic{width:15px;height:15px}
+.hint.warn{color:var(--amber)}
+.alert{padding:11px 14px;border-radius:10px;font-size:13px;display:flex;gap:9px;align-items:flex-start}
+.alert .ic{width:17px;height:17px;margin-top:1px}
+.alert-error{background:color-mix(in srgb,var(--red) 7%,transparent);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);color:var(--red)}
+.alert-info{background:color-mix(in srgb,var(--primary) 6%,transparent);border:1px solid color-mix(in srgb,var(--primary) 26%,transparent);color:var(--muted)}
+.eyebrow{font:600 11px "IBM Plex Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--primary);display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:20px;height:1px;background:var(--primary)}
+h1{font-size:clamp(24px,3.4vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.4px}
+h2{font-size:clamp(17px,2.2vw,22px);font-weight:700;line-height:1.3;letter-spacing:-.2px}
+h3{font-size:14.5px;font-weight:600}
+.sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+.nav{position:fixed;top:0;left:0;right:0;height:60px;z-index:50;display:flex;align-items:center;gap:14px;padding:0 clamp(16px,4vw,40px);background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .2s,border-color .2s,box-shadow .2s}
+.nav.scrolled{border-color:var(--line);background:var(--nav-bg-solid);box-shadow:var(--nav-shadow)}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15.5px;letter-spacing:-.2px;color:var(--text);text-decoration:none}
+.logo .chip-ic{width:30px;height:30px;border-radius:7px;background:var(--primary);display:grid;place-items:center}
+.logo .chip-ic .ic{width:17px;height:17px;color:var(--on-primary)}
+.nav-links{display:flex;gap:2px;margin-left:8px}
+.nav-links a{padding:7px 11px;border-radius:7px;color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;transition:all .15s}
+.nav-links a:hover{color:var(--text);background:var(--hover)}
+.nav-links a.active{color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,transparent)}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.user-chip{display:flex;align-items:center;gap:8px;padding:4px 11px 4px 5px;border:1px solid var(--line);border-radius:99px;background:var(--surface2);font-size:12.5px;font-weight:600}
+.user-chip .u-ava{width:24px;height:24px;border-radius:50%;background:var(--primary);display:grid;place-items:center;font:600 11px "IBM Plex Sans";color:var(--on-primary)}
+.role-badge{font:600 9.5px "IBM Plex Mono",monospace;letter-spacing:.7px;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+.role-admin{background:color-mix(in srgb,var(--amber) 12%,transparent);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 32%,transparent)}
+.role-user{background:color-mix(in srgb,var(--primary) 9%,transparent);color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 28%,transparent)}
+main{max-width:1240px;margin:0 auto;padding:92px clamp(16px,4vw,40px) 40px}
+section{scroll-margin-top:80px;margin-bottom:52px}
+.sec-head{margin-bottom:18px}
+.sec-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hero-head{margin-bottom:20px}
+.hero-head .sub{max-width:700px;font-size:14px}
+.hero-chips{margin-top:14px}
+/* --- ценовая ось --- */
+.axis-panel{padding:14px 18px 10px;margin-bottom:20px}
+.axis-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.axis-head .k{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
+.axis{position:relative;height:34px;margin:0 4px}
+.axis-track{position:absolute;left:0;right:0;top:15px;height:4px;border-radius:99px;background:var(--surface3)}
+.axis-fill{position:absolute;left:0;top:15px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--c5),var(--c1));transition:width .3s cubic-bezier(.22,1,.36,1)}
+.axis-dot{position:absolute;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid var(--surface);background:var(--line2);transition:background .2s,transform .2s,box-shadow .2s;cursor:default}
+.axis-dot.on{background:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 16%,transparent)}
+.axis-dot:hover{transform:scale(1.35);z-index:3}
+.axis-cut{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--amber);margin-left:-1px;transition:left .3s cubic-bezier(.22,1,.36,1)}
+.axis-cut::after{content:attr(data-label);position:absolute;top:-19px;left:50%;transform:translateX(-50%);font:600 10px "IBM Plex Mono",monospace;color:var(--amber);white-space:nowrap}
+.axis-scale{display:flex;justify-content:space-between;font:500 10px "IBM Plex Mono",monospace;color:var(--faint);margin-top:2px}
+.workspace{display:grid;grid-template-columns:376px 1fr;gap:20px;align-items:start}
+.controls{position:sticky;top:80px;padding:20px}
+.ctl-block{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.ctl-block:last-of-type{border-bottom:none;margin-bottom:12px;padding-bottom:0}
+.ctl-label{display:flex;align-items:center;gap:8px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.ctl-label .ic{width:15px;height:15px;color:var(--primary)}
+.ctl-label .cr-badge{margin-left:auto}
+.budget-line{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+#budgetInput{width:100%;background:transparent;border:none;border-bottom:2px solid var(--line2);color:var(--text);font:600 30px "IBM Plex Mono",monospace;padding:2px 0;transition:border-color .2s}
+#budgetInput:focus{outline:none;border-color:var(--primary)}
+#budgetInput::-webkit-outer-spin-button,#budgetInput::-webkit-inner-spin-button{-webkit-appearance:none}
+#budgetInput{-moz-appearance:textfield;appearance:textfield}
+.budget-line .cur{font:600 20px "IBM Plex Mono",monospace;color:var(--faint)}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:26px;width:100%;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--primary);border:2px solid var(--thumb-border);margin-top:-6px;box-shadow:0 1px 4px rgba(22,35,59,.25);transition:transform .12s}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:var(--track)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--primary);border:2px solid var(--thumb-border)}
+.slider-wrap{position:relative}
+.slider-wrap::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:11px;background:var(--line2);border-radius:2px;pointer-events:none}
+.wrow{display:grid;grid-template-columns:118px 1fr 46px;gap:10px;align-items:center;font-size:12px;margin-bottom:8px}
+.wlabel{display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.dot{width:8px;height:8px;border-radius:2px;background:var(--cc);flex:none}
+.wbar{height:8px;border-radius:99px;background:var(--surface3);overflow:hidden}
+.wbar i{display:block;height:100%;border-radius:99px;background:var(--cc);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.wval{font:500 11px "IBM Plex Mono",monospace;color:var(--muted);text-align:right}
+.cr-badge{display:inline-flex;gap:6px;align-items:center;font:600 11px "IBM Plex Mono",monospace;padding:3px 9px;border-radius:99px;border:1px solid}
+.cr-badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.cr-badge.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 32%,transparent);background:color-mix(in srgb,var(--green) 7%,transparent)}
+.cr-badge.warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 32%,transparent);background:color-mix(in srgb,var(--amber) 7%,transparent)}
+.cr-badge.bad{color:var(--red);border-color:color-mix(in srgb,var(--red) 32%,transparent);background:color-mix(in srgb,var(--red) 7%,transparent)}
+.ctl-foot{margin-top:12px;text-align:center;font-size:10.5px;letter-spacing:1.4px;color:var(--faint);text-transform:uppercase}
+.method-list{display:grid;gap:6px}
+.method-btn{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--surface);cursor:pointer;text-align:left;transition:all .15s;width:100%}
+.method-btn:hover{border-color:var(--primary);background:var(--hover)}
+.method-btn.active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.method-btn .m-r{width:15px;height:15px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center;transition:border-color .15s}
+.method-btn.active .m-r{border-color:var(--primary)}
+.method-btn.active .m-r::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.method-btn b{font:600 12.5px "IBM Plex Sans";color:var(--text);display:block}
+.method-btn span{font:500 10.5px "IBM Plex Mono",monospace;color:var(--faint)}
+.pairs{padding:20px}
+.pairs-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.pairs-tools{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.pairs-list{display:grid;gap:8px}
+.pair{padding:11px 14px 7px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);transition:border-color .15s,background .15s}
+.pair:hover{border-color:var(--line2);background:var(--surface)}
+.pair-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.crit{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);min-width:0}
+.pair-val{font:600 12px "IBM Plex Mono",monospace;padding:2px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);min-width:70px;text-align:center;transition:all .15s;flex:none;background:var(--surface)}
+.pair-val.left,.pair-val.right{color:var(--bc);border-color:color-mix(in srgb,var(--bc) 42%,transparent);background:color-mix(in srgb,var(--bc) 8%,transparent)}
+.pair-scale{display:flex;justify-content:space-between;font:500 9.5px "IBM Plex Mono",monospace;color:var(--faint);padding:0 2px;margin-top:-2px}
+.matrix-wrap{overflow-x:auto}
+.m-table{border-collapse:collapse;width:100%;font:500 12px "IBM Plex Mono",monospace;min-width:560px}
+.m-table th{padding:8px 6px;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;text-align:center;white-space:nowrap}
+.m-dot{display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--cc);margin-right:5px;vertical-align:1px}
+.m-table td{padding:4px;text-align:center;border:1px solid var(--line)}
+.m-diag{color:var(--faint);background:var(--surface2)}
+.m-rec{color:var(--faint);background:var(--surface2);font-size:11px}
+.m-sel{background:var(--surface);border:1px solid var(--line2);color:var(--text);border-radius:7px;padding:5px 4px;font:500 12px "IBM Plex Mono",monospace;width:100%;min-width:58px;cursor:pointer}
+.m-sel:focus{border-color:var(--primary);outline:none}
+.m-sel option{background:var(--surface);color:var(--text)}
+/* --- результат --- */
+.sum-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.sum-card{padding:15px 17px;border-radius:12px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.sum-card .k{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
+.sum-card .v{font:600 22px "IBM Plex Mono",monospace;margin-top:7px}
+.sum-card .v.name{font:700 16px "IBM Plex Sans";line-height:1.3}
+.v-amber{color:var(--amber)}.v-green{color:var(--green)}.v-cyan{color:var(--primary)}
+.winner{position:relative;padding:20px;border-radius:14px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);background:var(--win-glow),var(--surface);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;animation:fadein .35s ease both}
+.winner::before{content:"";position:absolute;inset:0;border-radius:14px;padding:1px;background:linear-gradient(120deg,var(--c1),var(--c3),var(--c4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none}
+.win-top{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.win-medal{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);color:var(--gold);font:700 20px "IBM Plex Mono",monospace;flex:none}
+.win-main{flex:1;min-width:220px}
+.win-main h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
+.win-specs{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.spec{font:500 10.5px "IBM Plex Mono",monospace;padding:3px 9px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.win-score{text-align:right;flex:none}
+.win-score .p{font:600 30px "IBM Plex Mono",monospace;color:var(--primary);line-height:1.1}
+.win-score .k{font:600 10px "IBM Plex Mono",monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
+.contrib{margin-top:16px}
+.contrib-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.contrib-bar{display:flex;height:16px;border-radius:6px;overflow:hidden;background:var(--surface3);border:1px solid var(--line)}
+.contrib-bar i{display:block;height:100%;background:var(--cc);transition:width .6s cubic-bezier(.22,1,.36,1);position:relative}
+.contrib-bar i+i{border-left:1px solid var(--surface)}
+.contrib-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:11.5px;color:var(--muted)}
+.contrib-legend span{display:inline-flex;align-items:center;gap:6px}
+.contrib-legend b{font-family:"IBM Plex Mono",monospace;color:var(--text);font-weight:600}
+.result-grid{display:grid;grid-template-columns:1fr 336px;gap:14px;align-items:start}
+.rank-panel{padding:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ractions{display:flex;gap:8px;flex-wrap:wrap}
+.rank-list{display:grid;gap:6px}
+.rank-row{display:grid;grid-template-columns:40px 1fr 108px 150px 26px;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;transition:border-color .15s,background .15s;animation:fadein .3s ease both}
+.rank-row:hover{border-color:var(--primary);background:var(--surface)}
+.rank-row.top{border-color:color-mix(in srgb,var(--gold) 42%,transparent);background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.rank-medal{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:600 13px "IBM Plex Mono",monospace;color:var(--muted);background:var(--surface3);border:1px solid var(--line)}
+.rank-row.top .rank-medal{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);border-color:color-mix(in srgb,var(--gold) 38%,transparent)}
+.rank-medal.s2{color:var(--silver);border-color:color-mix(in srgb,var(--silver) 38%,transparent)}
+.rank-medal.s3{color:var(--bronze);border-color:color-mix(in srgb,var(--bronze) 38%,transparent)}
+.rank-name{min-width:0}
+.rank-name b{font-size:13.5px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-name span{font:500 10.5px "IBM Plex Mono",monospace;color:var(--faint);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-price{font:600 13px "IBM Plex Mono",monospace;color:var(--amber);text-align:right;white-space:nowrap}
+.rank-prio{display:flex;align-items:center;gap:9px}
+.rank-prio .pb{flex:1;height:8px;border-radius:99px;background:var(--surface3);overflow:hidden;min-width:40px}
+.rank-prio .pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c3));transition:width .55s cubic-bezier(.22,1,.36,1)}
+.rank-prio b{font:600 12px "IBM Plex Mono",monospace;color:var(--primary);width:52px;text-align:right}
+.rank-chev{color:var(--faint);transition:transform .2s}
+.rank-row.open .rank-chev{transform:rotate(90deg)}
+.rank-detail{padding:12px 14px;border-radius:10px;border:1px dashed var(--line2);background:var(--surface);margin:-2px 0 4px;animation:fadein .2s ease both}
+.rd-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.rd-cell{min-width:0}
+.rd-cell .k{display:flex;align-items:center;gap:5px;font:600 9.5px "IBM Plex Mono",monospace;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;white-space:nowrap;overflow:hidden}
+.rd-cell .b{height:6px;border-radius:99px;background:var(--surface3);overflow:hidden}
+.rd-cell .b i{display:block;height:100%;background:var(--cc);border-radius:99px}
+.rd-cell .n{font:500 10.5px "IBM Plex Mono",monospace;color:var(--muted);margin-top:4px}
+.rd-specs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.side-col{display:grid;gap:14px}
+.weights-panel{padding:18px}
+.cons-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.cons-row b{color:var(--text)}
+#consBadge{margin-top:10px}
+.result-foot{margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+/* --- согласованность --- */
+.cons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cons-card{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cons-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc,var(--primary))}
+.cons-card .cc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.cons-card .cc-h b{font-size:12.5px;font-weight:600}
+.cc-vals{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;font:500 11px "IBM Plex Mono",monospace;color:var(--faint)}
+.cc-vals b{color:var(--text);font-weight:600}
+.cc-meter{height:5px;border-radius:99px;background:var(--surface3);overflow:hidden;margin-top:10px;position:relative}
+.cc-meter i{display:block;height:100%;border-radius:99px;background:var(--green);transition:width .5s}
+.cc-meter.bad i{background:var(--red)}
+.cc-meter::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line2)}
+/* --- матрицы --- */
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.heat-wrap{overflow:auto;max-height:520px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.heat{border-collapse:separate;border-spacing:2px;font:500 11px "IBM Plex Mono",monospace;margin:8px}
+.heat th{position:sticky;top:0;background:var(--surface2);color:var(--faint);font:600 10px "IBM Plex Mono",monospace;padding:5px 6px;z-index:2;white-space:nowrap;border-radius:4px}
+.heat th.rowh{position:sticky;left:0;z-index:3;text-align:right}
+.heat td{padding:0;text-align:center;border-radius:4px;min-width:34px;height:26px;font-size:10.5px}
+.heat td.diag{background:var(--surface3);color:var(--faint)}
+.heat-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font:500 11px "IBM Plex Mono",monospace;color:var(--muted)}
+.heat-legend span{display:inline-flex;gap:6px;align-items:center}
+.heat-legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.heat-scale{display:flex;align-items:center;gap:8px;margin-top:12px;font:500 10.5px "IBM Plex Mono",monospace;color:var(--faint)}
+.heat-scale .grad{flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--c2),var(--surface3),var(--c1));border:1px solid var(--line);max-width:280px}
+.score-wrap{overflow:auto;max-height:460px;border-radius:10px;border:1px solid var(--line)}
+.score-table{border-collapse:collapse;width:100%;font:500 11.5px "IBM Plex Mono",monospace;min-width:640px}
+.score-table th{position:sticky;top:0;background:var(--surface2);padding:9px 8px;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line2);z-index:2;white-space:nowrap}
+.score-table th:first-child{text-align:left}
+.score-table td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--surface3)}
+.score-table td:first-child{text-align:left;font-family:"IBM Plex Sans";font-weight:600;font-size:12px;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.score-table td.v{font-weight:600;color:var(--primary);background:color-mix(in srgb,var(--primary) 6%,transparent)}
+.score-table tr:hover td{background:var(--hover)}
+.score-table tr:hover td.v{background:color-mix(in srgb,var(--primary) 12%,transparent)}
+.cmp-table{border-collapse:collapse;width:100%;font:500 12px "IBM Plex Mono",monospace;min-width:520px}
+.cmp-table th{padding:9px 10px;background:var(--surface2);font:600 10px "IBM Plex Mono",monospace;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line2);white-space:nowrap}
+.cmp-table th:first-child{text-align:left}
+.cmp-table td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--surface3)}
+.cmp-table td:first-child{text-align:left;font-family:"IBM Plex Sans";font-weight:600;font-size:12.5px}
+.cmp-table .diff{color:var(--amber);font-weight:600;background:color-mix(in srgb,var(--amber) 8%,transparent)}
+.rev-list{display:grid;gap:7px;margin-top:12px}
+.rev-item{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);font-size:12.5px}
+.rev-item b{flex:1;font-weight:600}
+.rev-move{font:600 12px "IBM Plex Mono",monospace;color:var(--amber)}
+/* --- история --- */
+.hpanel{padding:8px 14px}
+.hrow{display:grid;grid-template-columns:52px 124px 1fr 130px 96px 62px 40px;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--surface3);animation:fadein .3s ease both;font-size:13px}
+.hrow:last-child{border-bottom:none}
+.h-id{color:var(--faint);font-size:12px}
+.h-date{color:var(--muted);font-size:12px}
+.h-name{font-weight:600;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-money{font-size:12px;color:var(--amber);text-align:right;white-space:nowrap}
+.h-bar{height:6px;border-radius:99px;background:var(--surface3);overflow:hidden}
+.h-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c3));border-radius:99px}
+.h-score{color:var(--primary);font-size:12px;text-align:right}
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 16px;color:var(--faint);font-size:13.5px;text-align:center}
+.empty .ic{width:32px;height:32px;opacity:.6}
+/* --- модель --- */
+.pipeline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 20px}
+.pipe-step{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font:500 12px "IBM Plex Mono",monospace;box-shadow:var(--shadow)}
+.pipe-step .ic{width:15px;height:15px;color:var(--primary)}
+.pipe-arrow{color:var(--faint);width:16px;height:16px}
+.about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.about-card{padding:18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.about-card .a-ic{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;margin-bottom:11px;color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,transparent);border:1px solid color-mix(in srgb,var(--ac) 26%,transparent)}
+.about-card p{font-size:12.5px;color:var(--muted);margin-top:8px}
+.stack-chips{margin-top:16px}
+.math-panel{padding:22px}
+.math-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.math-intro{font-size:13px;color:var(--muted);margin-top:8px;max-width:860px}
+.m-steps{display:grid;gap:12px;margin-top:18px}
+.m-step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.m-num{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font:600 13px "IBM Plex Mono",monospace;color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,transparent);border:1px solid color-mix(in srgb,var(--primary) 26%,transparent)}
+.m-step h4{font-size:14px;font-weight:600;margin-bottom:10px}
+.m-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.m-code{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:500 11px "IBM Plex Mono",monospace;color:var(--faint);border:1px dashed var(--line2);border-radius:6px;padding:3px 9px;background:var(--surface)}
+.m-code .ic{width:13px;height:13px}
+.eq{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:13px 16px;overflow-x:auto;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+.eq+.eq{margin-top:8px}
+.eq-tag{font:600 10px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:1px;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:2px 7px;flex:none;background:var(--surface2)}
+.mi{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.mn{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:.92em}
+.mo{padding:0 3px;color:var(--muted)}
+.eq sub,.eq sup{font-size:.66em}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}
+.frac .num{padding:0 7px 2px;border-bottom:1.4px solid currentColor}
+.frac .den{padding:2px 7px 0}
+.bigop{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;line-height:1.05}
+.bigop .lim{font-size:9.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace;font-style:normal}
+.bigop .sym{font-size:23px;font-family:Georgia,"Times New Roman",serif}
+.matrix{display:inline-grid;grid-template-columns:repeat(4,minmax(30px,auto));gap:5px 12px;padding:9px 15px;position:relative;vertical-align:middle;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14px;text-align:center}
+.matrix::before,.matrix::after{content:"";position:absolute;top:0;bottom:0;width:7px;border:1.5px solid var(--muted)}
+.matrix::before{left:0;border-right:none}
+.matrix::after{right:0;border-left:none}
+.ri-table{border-collapse:collapse;font:500 11.5px "IBM Plex Mono",monospace;margin-top:10px;background:var(--surface);border:1px solid var(--line)}
+.ri-table th,.ri-table td{padding:5px 11px;border:1px solid var(--line);text-align:center}
+.ri-table th{background:var(--surface2);color:var(--faint);font-weight:600}
+.ri-table td.hi{color:var(--primary);font-weight:600;background:color-mix(in srgb,var(--primary) 7%,transparent)}
+.map-table{border-collapse:collapse;width:100%;font:500 12px "IBM Plex Mono",monospace;margin-top:16px;min-width:520px}
+.map-table th{padding:9px 12px;background:var(--surface2);font:600 10px "IBM Plex Mono",monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);text-align:left}
+.map-table td{padding:8px 12px;border:1px solid var(--line)}
+.map-table td.fn{color:var(--primary);font-weight:600}
+.math-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:500 11.5px "IBM Plex Mono",monospace;color:var(--faint)}
+footer{border-top:1px solid var(--line);padding:20px clamp(16px,4vw,40px);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1240px;margin:0 auto;color:var(--faint);font-size:12.5px}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-theme{position:fixed;top:14px;right:14px;z-index:60}
+.login-card{width:min(920px,100%);display:grid;grid-template-columns:1fr 1.15fr;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.login-brand{padding:34px 32px;background:var(--brand-bg);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.brand-art{margin:4px 0 6px}
+.brand-art svg{width:100%;max-width:280px;height:auto;display:block}
+.mx-d{fill:var(--primary);opacity:.8}
+.mx-u1{fill:var(--primary);opacity:.3}
+.mx-u2{fill:var(--primary);opacity:.16}
+.mx-l{fill:var(--primary);opacity:.08}
+.mx-track{fill:var(--surface3)}
+.brand-caption{font:500 10.5px "IBM Plex Mono",monospace;color:var(--faint);letter-spacing:.5px;margin-bottom:20px}
+.login-brand h2{font-size:22px;margin-bottom:6px}
+.brand-list{margin-top:auto;padding-top:24px;display:grid;gap:10px}
+.brand-list div{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.brand-list .ic{width:16px;height:16px;color:var(--primary)}
+.login-form{padding:34px 32px}
+.login-form h2{margin-bottom:4px}
+.login-form .sub{margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{font:600 12px "IBM Plex Sans";color:var(--muted);display:block;margin-bottom:6px}
+.inp{width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);font:500 14px "IBM Plex Sans";transition:border-color .15s,box-shadow .15s}
+.inp:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 14%,transparent)}
+.inp::placeholder{color:var(--faint)}
+.inp-wrap{position:relative}
+.inp-wrap .inp{padding-right:78px}
+.ic-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--faint);cursor:pointer;padding:6px;border-radius:7px;display:grid;place-items:center;transition:color .15s,background .15s}
+.ic-btn:hover{color:var(--text);background:var(--hover)}
+.ic-btn .ic{width:17px;height:17px}
+.demo-note{font-size:11.5px;color:var(--faint);margin:14px 0 8px}
+.demo-chips{display:flex;gap:8px;flex-wrap:wrap}
+#boot{position:fixed;inset:0;z-index:300;background:var(--bg0);display:grid;place-items:center}
+.boot-inner{display:flex;flex-direction:column;align-items:center;gap:14px}
+.boot-inner .chip-ic{width:46px;height:46px;border-radius:11px;background:var(--primary);display:grid;place-items:center}
+.boot-inner .chip-ic .ic{width:24px;height:24px;color:var(--on-primary)}
+.boot-inner .mono{font-size:11px;letter-spacing:2px;color:var(--faint);text-transform:uppercase}
+.toasts{position:fixed;top:72px;right:16px;z-index:220;display:flex;flex-direction:column;gap:10px;width:min(370px,calc(100vw - 32px))}
+.toast{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:11px;background:var(--toast-bg);border:1px solid var(--line2);box-shadow:var(--shadow);animation:tin .25s ease;position:relative;overflow:hidden;font-size:13px}
+.toast::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--tc);transform-origin:left;animation:tbar var(--dur) linear forwards}
+@keyframes tbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes tin{from{opacity:0;transform:translateX(24px)}}
+.toast.out{animation:tout .22s forwards}
+@keyframes tout{to{opacity:0;transform:translateX(24px)}}
+.toast .t-ic{width:17px;height:17px;margin-top:1px;color:var(--tc)}
+.toast .t-msg{flex:1;line-height:1.45}
+.t-success{--tc:var(--green)}.t-error{--tc:var(--red)}.t-info{--tc:var(--primary)}.t-warn{--tc:var(--amber)}
+.t-act{flex:none;padding:5px 11px;border-radius:7px;border:1px solid var(--tc);background:transparent;color:var(--tc);font:600 12px "IBM Plex Sans";cursor:pointer}
+.t-x{flex:none;background:none;border:none;color:var(--faint);font-size:17px;cursor:pointer;padding:0 2px;line-height:1}
+.t-x:hover{color:var(--text)}
+@media (max-width:1180px){
+.about-grid{grid-template-columns:repeat(2,1fr)}
+.sum-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1100px){
+.workspace{grid-template-columns:336px 1fr}
+.result-grid{grid-template-columns:1fr}
+.side-col{grid-template-columns:1fr}
+.rank-row{grid-template-columns:36px 1fr 96px 120px 22px;gap:10px}
+}
+@media (max-width:960px){
+.workspace{grid-template-columns:1fr}
+.controls{position:static}
+.nav-links{display:none}
+.login-card{grid-template-columns:1fr}
+.login-brand{border-right:none;border-bottom:1px solid var(--line);padding:26px}
+.brand-list{padding-top:16px}
+.about-grid{grid-template-columns:1fr}
+.hrow{grid-template-columns:46px 1fr 92px 36px;grid-template-areas:"id name money btn" "id bar bar btn";row-gap:6px}
+.h-id{grid-area:id}.h-name{grid-area:name}.h-money{grid-area:money}.h-bar{grid-area:bar}.h-date,.h-score{display:none}
+.rd-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+.sum-grid{grid-template-columns:1fr}
+.rank-row{grid-template-columns:32px 1fr 84px;grid-template-areas:"med name price" "med prio prio";row-gap:8px}
+.rank-medal{grid-area:med}.rank-name{grid-area:name}.rank-price{grid-area:price}.rank-prio{grid-area:prio}.rank-chev{display:none}
+.win-score{text-align:left}
+.pairs-head{flex-direction:column}
+.m-step{grid-template-columns:1fr}
+.rd-grid{grid-template-columns:repeat(2,1fr)}
+main{padding-top:80px}
+.user-chip .u-name{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3"/><path d="M9 4v3M12 4v3M15 4v3M9 17v3M12 17v3M15 17v3M4 9h3M4 12h3M4 15h3M17 9h3M17 12h3M17 15h3"/></symbol>
+<symbol id="i-gpu" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.6"/><circle cx="16" cy="12" r="1.8"/><path d="M6 17v3M10 17v3M14 17v3"/></symbol>
+<symbol id="i-ram" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v8M11 8v8M15 8v8M6 16v2M10 16v2M14 16v2M18 16v2"/></symbol>
+<symbol id="i-ssd" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M7 9.5h6M7 12.5h4"/><circle cx="16.5" cy="14.5" r="1.2"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6.5" width="8" height="3" rx=".5"/><path d="M8.5 13v.01M12 13v.01M15.5 13v.01M8.5 16.5v.01M12 16.5v.01M15.5 16.5v.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-3.5 4.5-5 7.5-5s6 1.5 7.5 5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4H6v16h8"/><path d="M10 12h11M18 8.5 21.5 12 18 15.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11"/><path d="M4 19h16"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h3M13 16h7"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 16h16M10 4v16M16 4v16"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-ruble" viewBox="0 0 24 24"><path d="M9 20V4h5.5a4 4 0 0 1 0 8H7M7 16h7"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M9 20h6M10 17h4"/></symbol>
+<symbol id="i-sigma" viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></symbol>
+</defs></svg>
+<div class="bg" aria-hidden="true"><div class="grid"></div></div>
+<div class="toasts" id="toasts"></div>
+<div id="boot"><div class="boot-inner">
+<span class="chip-ic"><svg class="ic"><use href="#i-cpu"/></svg></span>
+<span class="mono">TechSelect · загрузка</span>
+</div></div>
+
+<section id="loginView" class="login-wrap hidden">
+<button class="btn btn-icon theme-toggle login-theme" title="Сменить тему"><svg class="ic"><use href="#i-moon"/></svg></button>
+<div class="login-card">
+<div class="login-brand">
+<div class="brand-art"><svg id="brandArt" viewBox="0 0 268 116" fill="none" aria-hidden="true"></svg></div>
+<div class="brand-caption">Матрица сравнений 6×6 → вектор приоритетов</div>
+<h2>TechSelect</h2>
+<p class="sub">Выбор конфигурации ПК методом анализа иерархий.</p>
+<div class="brand-list">
+<div><svg class="ic"><use href="#i-target"/></svg>Попарные сравнения и контроль CR ≤ 0.1</div>
+<div><svg class="ic"><use href="#i-layers"/></svg>Три метода расчёта приоритетов</div>
+<div><svg class="ic"><use href="#i-history"/></svg>Каталог и история подборов в SQLite</div>
+</div>
+</div>
+<form class="login-form" id="loginForm">
+<h2>Вход в систему</h2>
+<p class="sub">Войдите под одной из демонстрационных учётных записей.</p>
+<div class="alert alert-error hidden" id="loginError"></div>
+<div class="field"><label for="loginUsername">Логин</label>
+<input class="inp" id="loginUsername" autocomplete="username" placeholder="user1" required></div>
+<div class="field"><label for="loginPassword">Пароль</label>
+<div class="inp-wrap">
+<input class="inp" id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+<button type="button" class="ic-btn" id="loginTogglePw" title="Показать пароль"><svg class="ic"><use href="#i-eye"/></svg></button>
+</div></div>
+<button class="btn btn-primary btn-big" id="loginBtn" type="submit">Войти</button>
+<p class="demo-note">Демо-доступ — нажмите, чтобы заполнить форму:</p>
+<div class="demo-chips">
+<button type="button" class="chip-btn" id="demoAdmin"><svg class="ic"><use href="#i-shield"/></svg>Администратор · user1</button>
+<button type="button" class="chip-btn" id="demoUser"><svg class="ic"><use href="#i-user"/></svg>Пользователь · user2</button>
+</div>
+</form>
+</div>
+</section>
+
+<div id="appView" class="hidden">
+<header class="nav" id="topnav">
+<a class="logo" href="#build"><span class="chip-ic"><svg class="ic"><use href="#i-cpu"/></svg></span>TechSelect</a>
+<nav class="nav-links">
+<a href="#build" class="active">Подбор</a><a href="#result" id="navResult">Рейтинг</a><a href="#history">История</a><a href="#model">Модель</a><a href="#about">О системе</a>
+</nav>
+<div class="nav-right">
+<button class="btn btn-icon btn-ghost theme-toggle" title="Сменить тему"><svg class="ic"><use href="#i-moon"/></svg></button>
+<a class="btn btn-sm btn-ghost hidden" id="adminLink" href="/admin"><svg class="ic"><use href="#i-shield"/></svg>Админ-панель</a>
+<span class="user-chip"><span class="u-ava" id="userAva">U</span><span class="u-name" id="userName"></span><span class="role-badge role-user" id="userRole"></span></span>
+<button class="btn btn-icon btn-ghost" id="logoutBtn" title="Выйти"><svg class="ic"><use href="#i-logout"/></svg></button>
+</div>
+</header>
+<main>
+
+<section id="build">
+<div class="hero-head">
+<h1 style="margin-top:10px">Выбор конфигурации ПК</h1>
+<p class="sub">Сравните важность шести критериев по шкале Саати. Система построит матрицы попарных сравнений критериев и альтернатив, проверит их согласованность и ранжирует допустимые конфигурации по глобальным приоритетам <span class="mono">v = S·w</span>.</p>
+<div class="chips hero-chips">
+<span class="chip"><svg class="ic" style="width:14px;height:14px"><use href="#i-box"/></svg><b id="statProducts">—</b>&nbsp;конфигураций</span>
+<span class="chip">6 критериев</span><span class="chip">15 сравнений</span><span class="chip">3 метода</span>
+<span class="chip" id="statAdmissible">в бюджете —</span>
+</div>
+</div>
+
+<div class="panel axis-panel">
+<div class="axis-head">
+<span class="k">Множество допустимых альтернатив · фильтр по бюджету</span>
+<span class="chip" id="axisChip">—</span>
+</div>
+<div class="axis" id="priceAxis">
+<div class="axis-track"></div><div class="axis-fill" id="axisFill" style="width:30%"></div>
+<div id="axisDots"></div>
+<div class="axis-cut" id="axisCut" style="left:30%" data-label="120 тыс"></div>
+</div>
+<div class="axis-scale"><span>0 ₽</span><span>100 тыс</span><span>200 тыс</span><span>300 тыс</span><span>400 тыс</span></div>
+</div>
+
+<div class="workspace">
+<aside class="panel controls">
+<div class="ctl-block">
+<div class="ctl-label"><svg class="ic"><use href="#i-ruble"/></svg>Бюджет · 0 – 400 000 ₽</div>
+<div class="budget-line"><input id="budgetInput" type="number" min="0" max="400000" step="1000" value="120000" aria-label="Бюджет в рублях"><span class="cur">₽</span></div>
+<input type="range" id="budgetRange" min="0" max="400000" step="5000" value="120000" aria-label="Бюджет, ползунок">
+<div class="chips" id="budgetPresets">
+<button class="chip-btn" data-budget="75000">75 тыс</button>
+<button class="chip-btn" data-budget="120000">120 тыс</button>
+<button class="chip-btn" data-budget="180000">180 тыс</button>
+<button class="chip-btn" data-budget="250000">250 тыс</button>
+<button class="chip-btn" data-budget="400000">400 тыс</button>
+</div>
+<div class="hint" id="budgetHint"></div>
+</div>
+<div class="ctl-block">
+<div class="ctl-label"><svg class="ic"><use href="#i-sliders"/></svg>Профиль предпочтений</div>
+<div class="chips" id="profileChips">
+<button class="chip-btn active" data-profile="balance"><svg class="ic"><use href="#i-target"/></svg>Баланс</button>
+<button class="chip-btn" data-profile="games"><svg class="ic"><use href="#i-gpu"/></svg>Игры</button>
+<button class="chip-btn" data-profile="work"><svg class="ic"><use href="#i-briefcase"/></svg>Работа</button>
+<button class="chip-btn" data-profile="budget"><svg class="ic"><use href="#i-card"/></svg>Экономия</button>
+<button class="chip-btn" data-profile="future"><svg class="ic"><use href="#i-trend"/></svg>На вырост</button>
+</div>
+</div>
+<div class="ctl-block">
+<div class="ctl-label"><svg class="ic"><use href="#i-layers"/></svg>Метод приоритетов</div>
+<div class="method-list" id="methodChips"></div>
+</div>
+<div class="ctl-block">
+<div class="ctl-label"><svg class="ic"><use href="#i-grid"/></svg>Веса критериев <span class="cr-badge ok" id="crBadge"><span class="dot"></span>CR 0.000</span></div>
+<div id="weightsPreview"></div>
+<div class="hint" id="crHint">Сравнения согласованы</div>
+</div>
+<div class="alert alert-error hidden" id="recommendAlert" style="margin-bottom:12px"></div>
+<button class="btn btn-primary btn-big" id="recommendBtn"><svg class="ic"><use href="#i-calc"/></svg>Рассчитать рейтинг</button>
+<div class="ctl-foot mono">NumPy · λmax · v = S·w</div>
+</aside>
+
+<div class="panel pairs">
+<div class="pairs-head">
+<div><h2>Шаг 1 · сравнение критериев</h2><p class="sub">Шкала Саати 1/9 … 9. Тяните ползунок к более важному критерию — веса и CR пересчитываются мгновенно.</p></div>
+<div class="pairs-tools">
+<div class="chips" id="viewToggle">
+<button class="chip-btn active" data-view="sliders"><svg class="ic"><use href="#i-list"/></svg>Ползунки</button>
+<button class="chip-btn" data-view="matrix"><svg class="ic"><use href="#i-grid"/></svg>Матрица</button>
+</div>
+<button class="btn btn-sm btn-ghost" id="resetPairs"><svg class="ic"><use href="#i-refresh"/></svg>Сбросить</button>
+</div>
+</div>
+<div id="pairsList" class="pairs-list"></div>
+<div id="matrixWrap" class="matrix-wrap hidden">
+<table class="m-table" id="matrixTable"></table>
+<p class="hint"><svg class="ic"><use href="#i-info"/></svg>Редактируется верхний треугольник; нижний заполняется обратными значениями автоматически.</p>
+</div>
+<p class="hint"><svg class="ic"><use href="#i-info"/></svg>Критерий «Стоимость» отражает выгодность цены: большая оценка = дешевле. Бюджет работает отдельно — как жёсткий фильтр допустимых альтернатив.</p>
+</div>
+</div>
+</section>
+
+<section id="result" class="hidden">
+<div class="sec-head">
+<span class="eyebrow">Шаг 7 · синтез и ранжирование</span>
+<div class="sec-title"><h2>Рейтинг конфигураций</h2><span class="chip" id="methodChip"></span><span class="chip" id="selIdChip"></span><span class="chip" id="altCountChip"></span></div>
+</div>
+<div class="sum-grid">
+<div class="sum-card"><div class="k">Лучшая альтернатива</div><div class="v name" id="sumName">—</div></div>
+<div class="sum-card"><div class="k">Цена</div><div class="v v-amber" id="sumPrice">—</div></div>
+<div class="sum-card"><div class="k">Приоритет v</div><div class="v v-cyan" id="sumScore">—</div></div>
+<div class="sum-card"><div class="k">Согласованность</div><div class="v" id="sumCr" style="font-size:15px;margin-top:11px">—</div></div>
+</div>
+
+<div class="winner" id="winnerCard"></div>
+
+<div class="result-grid">
+<div class="panel rank-panel">
+<div class="panel-head"><h3>Ранжирование по убыванию v</h3>
+<div class="ractions">
+<button class="btn btn-sm" id="copyBtn"><svg class="ic"><use href="#i-copy"/></svg>Копировать</button>
+<button class="btn btn-sm btn-ghost" id="csvBtn"><svg class="ic"><use href="#i-download"/></svg>CSV</button>
+<button class="btn btn-sm btn-ghost" id="jsonBtn"><svg class="ic"><use href="#i-download"/></svg>JSON</button>
+</div>
+</div>
+<div class="rank-list" id="rankList"></div>
+<p class="hint"><svg class="ic"><use href="#i-info"/></svg>Нажмите на строку, чтобы раскрыть локальные приоритеты альтернативы по всем шести критериям.</p>
+</div>
+<div class="side-col">
+<div class="panel weights-panel">
+<h3>Веса критериев w</h3>
+<div id="weightsChart" style="margin-top:14px"></div>
+<div class="cons-row">
+<span class="chip">λmax <b id="lamVal">—</b></span>
+<span class="chip">CI <b id="ciVal">—</b></span>
+<span class="chip">RI <b id="riVal">—</b></span>
+<span class="chip">CR <b id="crVal">—</b></span>
+</div>
+<div id="consBadge"></div>
+</div>
+<div class="panel weights-panel">
+<h3>Проверка устойчивости</h3>
+<p class="sub" style="font-size:12.5px">Сравните ранжирование всеми тремя методами на текущих данных — выполняются три расчёта.</p>
+<button class="btn btn-sm" id="compareBtn" style="margin-top:12px;width:100%"><svg class="ic"><use href="#i-layers"/></svg>Сравнить 3 метода</button>
+<div id="compareWrap" style="margin-top:12px"></div>
+</div>
+</div>
+</div>
+
+<div id="reversalPanel" class="hidden" style="margin-top:14px"></div>
+
+<div class="panel" style="padding:18px;margin-top:14px">
+<div class="panel-head"><div><h3>Шаги 2 и 5 · контроль согласованности</h3><p class="sub" style="font-size:12.5px">Матрица критериев 6×6 и шесть матриц альтернатив m×m. Порог Саати: CR ≤ 0.1.</p></div></div>
+<div class="cons-grid" id="consGrid"></div>
+</div>
+
+<div class="panel" style="padding:18px;margin-top:14px">
+<div class="panel-head"><div><h3>Инспектор матриц попарных сравнений</h3><p class="sub" style="font-size:12.5px">Шаг 1 — критерии, шаг 4 — альтернативы по каждому критерию. Цвет кодирует отношение: синий — превосходство строки, янтарный — столбца.</p></div></div>
+<div class="mtabs" id="mtabs"></div>
+<div class="heat-wrap" id="heatWrap"></div>
+<div class="heat-scale"><span>1/9</span><span class="grad"></span><span>9</span></div>
+<div class="heat-legend" id="heatLegend"></div>
+</div>
+
+<div class="panel" style="padding:18px;margin-top:14px">
+<div class="panel-head"><div><h3>Шаг 6 · матрица локальных приоритетов S</h3><p class="sub" style="font-size:12.5px">Столбцы — векторы s<sub>j</sub>, полученные из матриц сравнений альтернатив. Последний столбец — глобальный приоритет v = S·w.</p></div></div>
+<div class="score-wrap" id="scoreWrap"></div>
+</div>
+
+<div class="result-foot">
+<button class="btn" id="tuneBtn"><svg class="ic"><use href="#i-sliders"/></svg>Изменить параметры подбора</button>
+</div>
+</section>
+
+<section id="history">
+<div class="sec-head"><span class="eyebrow">История</span><div class="sec-title"><h2>Мои последние подборы</h2><span class="chip">последние 10</span></div></div>
+<div class="panel hpanel">
+<div id="historyList"></div>
+<div class="empty" id="historyEmpty"><svg class="ic"><use href="#i-history"/></svg>История пока пуста — выполните первый подбор.</div>
+</div>
+</section>
+
+<section id="model">
+<div class="sec-head"><span class="eyebrow">Математическая модель</span><div class="sec-title"><h2>Семь шагов метода анализа иерархий</h2></div></div>
+<div class="pipeline">
+<span class="pipe-step"><svg class="ic"><use href="#i-sliders"/></svg>15 сравнений</span><svg class="ic pipe-arrow"><use href="#i-arrow-right"/></svg>
+<span class="pipe-step"><svg class="ic"><use href="#i-grid"/></svg>A · 6×6</span><svg class="ic pipe-arrow"><use href="#i-arrow-right"/></svg>
+<span class="pipe-step"><svg class="ic"><use href="#i-target"/></svg>w · CR</span><svg class="ic pipe-arrow"><use href="#i-arrow-right"/></svg>
+<span class="pipe-step"><svg class="ic"><use href="#i-layers"/></svg>6 матриц B · m×m</span><svg class="ic pipe-arrow"><use href="#i-arrow-right"/></svg>
+<span class="pipe-step"><svg class="ic"><use href="#i-sigma"/></svg>S</span><svg class="ic pipe-arrow"><use href="#i-arrow-right"/></svg>
+<span class="pipe-step"><svg class="ic"><use href="#i-trophy"/></svg>v = S·w</span>
+</div>
+
+<div class="panel math-panel">
+<div class="math-head">
+<h3 style="font-size:16px">AHP</h3>
+</div>
+<p class="math-intro">Задача: из конечного множества допустимых конфигураций ПК выбрать наилучшую по шести критериям. AHP не использует точные измерения — только относительные попарные сравнения. Бюджет задаёт множество допустимых альтернатив до запуска алгоритма и не входит в сам метод.</p>
+<div class="m-steps">
+
+<div class="m-step"><span class="m-num">01</span><div>
+<h4>Матрица попарных сравнений критериев</h4>
+<div class="eq">
+<span class="mi">A</span><span class="mo">=</span><span class="mo">(</span><span class="mi">a</span><sub>ij</sub><span class="mo">)</span><span class="mo">,</span>
+<span class="mi">n</span><span class="mo">=</span><span class="mn">6</span><span class="mo">;</span>
+<span class="mi">a</span><sub>ii</sub><span class="mo">=</span><span class="mn">1</span><span class="mo">,</span>
+<span class="mi">a</span><sub>ji</sub><span class="mo">=</span><span class="frac"><span class="num"><span class="mn">1</span></span><span class="den"><span class="mi">a</span><sub>ij</sub></span></span><span class="mo">,</span>
+<span class="mi">a</span><sub>ij</sub><span class="mo">∈</span><span class="mo">{</span><span class="mn">1/9 … 1, … 9</span><span class="mo">}</span>
+<span class="matrix"><span>a<sub>11</sub></span><span>a<sub>12</sub></span><span>⋯</span><span>a<sub>1n</sub></span><span>a<sub>21</sub></span><span>a<sub>22</sub></span><span>⋯</span><span>a<sub>2n</sub></span><span>⋮</span><span>⋮</span><span>⋱</span><span>⋮</span><span>a<sub>n1</sub></span><span>a<sub>n2</sub></span><span>⋯</span><span>a<sub>nn</sub></span></span>
+</div>
+<p class="m-note">Пользователь задаёт верхний треугольник — <span class="mono">n(n−1)/2 = 15</span> сравнений по фундаментальной шкале (табл. 5.2). Матрица положительная и взаимно обратная. Идеальная согласованность означает транзитивность <span class="mono">a<sub>ij</sub> = a<sub>ik</sub>·a<sub>kj</sub></span>.</p>
+<span class="m-code"><svg class="ic"><use href="#i-code"/></svg>ahp.py · build_matrix(comparisons, size)</span>
+</div></div>
+
+<div class="m-step"><span class="m-num">02</span><div>
+<h4>Проверка согласованности матрицы критериев</h4>
+<div class="eq">
+<span class="mi">CI</span><span class="mo">=</span><span class="frac"><span class="num"><span class="mi">λ</span><sub>max</sub><span class="mo">−</span><span class="mi">n</span></span><span class="den"><span class="mi">n</span><span class="mo">−</span><span class="mn">1</span></span></span><span class="mo">,</span>
+<span class="mi">CR</span><span class="mo">=</span><span class="frac"><span class="num"><span class="mi">CI</span></span><span class="den"><span class="mi">RI</span><sub>n</sub></span></span><span class="mo">≤</span><span class="mn">0.1</span>
+</div>
+<table class="ri-table">
+<tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td class="hi">6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><th>RI</th><td>0.00</td><td>0.00</td><td>0.58</td><td>0.90</td><td>1.12</td><td class="hi">1.24</td><td>1.32</td><td>1.41</td><td>1.45</td><td>1.49</td></tr>
+</table>
+<p class="m-note">λ<sub>max</sub> = n тогда и только тогда, когда матрица согласована. RI — средний CI случайно заполненных матриц (табл. 5.3). Для порядков m &gt; 10 таблица Саати не определена, поэтому RI оценивается методом Монте-Карло по 400 случайным взаимно обратным матрицам — той же процедурой, которой таблицу получил сам Саати.</p>
+<span class="m-code"><svg class="ic"><use href="#i-code"/></svg>ahp.py · consistency(matrix), random_index(n)</span>
+</div></div>
+
+<div class="m-step"><span class="m-num">03</span><div>
+<h4>Вектор приоритетов критериев — три метода</h4>
+<div class="eq"><span class="eq-tag">собств. вектор</span><span class="mi">A</span><span class="mi">w</span><span class="mo">=</span><span class="mi">λ</span><sub>max</sub><span class="mi">w</span><span class="mo">,</span><span class="bigop"><span class="lim">n</span><span class="sym">Σ</span><span class="lim">j=1</span></span><span class="mi">w</span><sub>j</sub><span class="mo">=</span><span class="mn">1</span><span class="mo">,</span><span class="mi">w</span><sub>j</sub><span class="mo">&gt;</span><span class="mn">0</span></div>
+<div class="eq"><span class="eq-tag">норм. столбцы</span><span class="mi">w</span><sub>i</sub><span class="mo">=</span><span class="frac"><span class="num"><span class="mn">1</span></span><span class="den"><span class="mi">n</span></span></span><span class="bigop"><span class="lim">n</span><span class="sym">Σ</span><span class="lim">j=1</span></span><span class="frac"><span class="num"><span class="mi">a</span><sub>ij</sub></span><span class="den"><span class="bigop" style="margin:0"><span class="lim">n</span><span class="sym" style="font-size:16px">Σ</span><span class="lim">k=1</span></span><span class="mi">a</span><sub>kj</sub></span></span></div>
+<div class="eq"><span class="eq-tag">среднее геом.</span><span class="mi">w</span><sub>i</sub><span class="mo">=</span><span class="frac"><span class="num"><span class="mo">(</span><span class="bigop" style="margin:0"><span class="lim">n</span><span class="sym" style="font-size:16px">Π</span><span class="lim">j=1</span></span><span class="mi">a</span><sub>ij</sub><span class="mo">)</span><sup>1/n</sup></span><span class="den"><span class="bigop" style="margin:0"><span class="lim">n</span><span class="sym" style="font-size:16px">Σ</span><span class="lim">k=1</span></span><span class="mo">(</span><span class="bigop" style="margin:0"><span class="lim">n</span><span class="sym" style="font-size:16px">Π</span><span class="lim">j=1</span></span><span class="mi">a</span><sub>kj</sub><span class="mo">)</span><sup>1/n</sup></span></span></div>
+<p class="m-note">Метод главного собственного вектора (Перрон–Фробениус). Нормализация столбцов с усреднением строк — <span class="mono">norm()</span>. Среднее геометрическое строк — Кроуфорд и Уильямс. Переключатель в панели слева меняет метод и на шаге 3, и на шаге 6.</p>
+<span class="m-code"><svg class="ic"><use href="#i-code"/></svg>ahp.py · priority_vector(matrix, method)</span>
+</div></div>
+
+<div class="m-step"><span class="m-num">04</span><div>
+<h4>Матрицы попарных сравнений альтернатив</h4>
+<div class="eq">
+<span class="mi">B</span><sup>(j)</sup><span class="mo">=</span><span class="mo">(</span><span class="mi">b</span><sup>(j)</sup><sub>ik</sub><span class="mo">)</span><span class="mo">,</span>
+<span class="mi">m</span><span class="mo">×</span><span class="mi">m</span><span class="mo">,</span>
+<span class="mi">j</span><span class="mo">=</span><span class="mn">1…6</span><span class="mo">;</span>
+<span class="mi">b</span><sup>(j)</sup><sub>ik</sub><span class="mo">=</span><span class="mn">saaty</span><span class="mo">(</span><span class="frac"><span class="num"><span class="mi">r</span><sub>ij</sub></span><span class="den"><span class="mi">r</span><sub>kj</sub></span></span><span class="mo">)</span>
+</div>
+<p class="m-note">Оценки конфигураций r<sub>ij</sub> ∈ [1…9] заданы экспертно в каталоге. Отношение оценок округляется до ближайшего значения фундаментальной шкалы в логарифмической метрике — это сохраняет взаимную обратность <span class="mono">b<sub>ki</sub> = 1/b<sub>ik</sub></span> и даёт слегка несoгласованные матрицы, как и живые экспертные суждения. Всего строится n = 6 матриц порядка m.</p>
+<span class="m-code"><svg class="ic"><use href="#i-code"/></svg>ahp.py · alternatives_matrix(products, j), _saaty_ratio(a, b)</span>
+</div></div>
+
+<div class="m-step"><span class="m-num">05</span><div>
+<h4>Проверка согласованности матриц альтернатив</h4>
+<div class="eq">
+<span class="mi">CR</span><span class="mo">(</span><span class="mi">B</span><sup>(j)</sup><span class="mo">)</span><span class="mo">=</span>
+<span class="frac"><span class="num"><span class="mo">(</span><span class="mi">λ</span><sub>max</sub><span class="mo">−</span><span class="mi">m</span><span class="mo">)</span><span class="mo">/</span><span class="mo">(</span><span class="mi">m</span><span class="mo">−</span><span class="mn">1</span><span class="mo">)</span></span><span class="den"><span class="mi">RI</span><sub>m</sub></span></span>
+<span class="mo">≤</span><span class="mn">0.1</span><span class="mo">,</span><span class="mi">j</span><span class="mo">=</span><span class="mn">1…6</span>
+</div>
+<p class="m-note">Те же формулы (5.2) и (5.3), но порядок матрицы — число альтернатив m, а не критериев n. При m = 20 индекс RI(20) получается симуляцией. Все семь проверок выводятся в блоке «Контроль согласованности».</p>
+<span class="m-code"><svg class="ic"><use href="#i-code"/></svg>ahp.py · consistency(B) внутри solve()</span>
+</div></div>
+
+<div class="m-step"><span class="m-num">06</span><div>
+<h4>Локальные приоритеты и матрица оценок S</h4>
+<div class="eq">
+<span class="mi">s</span><sub>j</sub><span class="mo">=</span><span class="mn">prior</span><span class="mo">(</span><span class="mi">B</span><sup>(j)</sup><span class="mo">)</span><span class="mo">,</span>
+<span class="mi">S</span><span class="mo">=</span><span class="mo">[</span><span class="mi">s</span><sub>1</sub><span class="mi">s</span><sub>2</sub><span class="mo">…</span><span class="mi">s</span><sub>n</sub><span class="mo">]</span><span class="mo">,</span>
+<span class="mi">S</span><span class="mo">∈</span><span class="mi">ℝ</span><sup>m×n</sup><span class="mo">,</span>
+<span class="bigop"><span class="lim">m</span><span class="sym">Σ</span><span class="lim">i=1</span></span><span class="mi">S</span><sub>ij</sub><span class="mo">=</span><span class="mn">1</span>
+</div>
+<p class="m-note">Каждый столбец S — нормированный вектор приоритетов альтернатив по одному критерию, полученный тем же методом, что и веса критериев.</p>
+<span class="m-code"><svg class="ic"><use href="#i-code"/></svg>ahp.py · S[:, j] = priority_vector(B, method)</span>
+</div></div>
+
+<div class="m-step"><span class="m-num">07</span><div>
+<h4>Аддитивный синтез и итоговый выбор</h4>
+<div class="eq"><span class="eq-tag">синтез</span><span class="mi">v</span><span class="mo">=</span><span class="mi">S</span><span class="mi">w</span><span class="mo">,</span><span class="mi">v</span><sub>i</sub><span class="mo">=</span><span class="bigop"><span class="lim">n</span><span class="sym">Σ</span><span class="lim">j=1</span></span><span class="mi">w</span><sub>j</sub><span class="mi">S</span><sub>ij</sub><span class="mo">,</span><span class="bigop"><span class="lim">m</span><span class="sym">Σ</span><span class="lim">i=1</span></span><span class="mi">v</span><sub>i</sub><span class="mo">=</span><span class="mn">1</span></div>
+<div class="eq"><span class="eq-tag">выбор</span><span class="mi">i</span><sup>★</sup><span class="mo">=</span><span class="mn">arg&nbsp;max</span><span class="mi">v</span><sub>i</sub><span class="mo">,</span><span class="mi">i</span><span class="mo">=</span><span class="mn">1…m</span></div>
+<p class="m-note">Глобальные приоритеты сортируются по убыванию — это и есть итоговый подбор. Никакой оптимизации поверх AHP не выполняется: лучшая альтернатива определяется напрямую вектором v. Цветная полоса в карточке победителя показывает вклад каждого слагаемого w<sub>j</sub>·S<sub>ij</sub>.</p>
+<span class="m-code"><svg class="ic"><use href="#i-code"/></svg>ahp.py · solve() → v = S @ w, argmax</span>
+</div></div>
+
+</div>
+
+<div class="alert alert-info" style="margin-top:16px">
+<svg class="ic"><use href="#i-info"/></svg>
+<div><b>Реверсия рангов.</b> При изменении бюджета меняется состав допустимых альтернатив, локальные приоритеты перенормируются, и относительный порядок двух конфигураций может измениться — тот самый эффект Белтона–Гира. Приложение фиксирует такие изменения в блоке под рейтингом.</div>
+</div>
+
+<div class="math-foot">
+<svg class="ic" style="width:15px;height:15px"><use href="#i-arrow-right"/></svg>
+main.py /api/recommend → фильтр по бюджету → ahp.solve() → шаги 1–7 → v = S·w → argmax → запись в SQLite
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="sec-head"><span class="eyebrow">О системе</span><div class="sec-title"><h2>Как устроен TechSelect</h2></div></div>
+<div class="about-grid">
+<div class="about-card" style="--ac:var(--c1)"><span class="a-ic"><svg class="ic"><use href="#i-target"/></svg></span><h3>Метод AHP</h3><p>Относительные попарные сравнения вместо точных измерений. Семь шагов главы 5: матрица критериев, контроль CR, приоритеты, матрицы альтернатив, их контроль, матрица S и синтез v = S·w.</p></div>
+<div class="about-card" style="--ac:var(--c3)"><span class="a-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h3>Три метода приоритетов</h3><p>Главный собственный вектор, нормализованные суммы столбцов и среднее геометрическое строк. Переключаются вживую; отдельная кнопка сравнивает ранжирование всеми тремя способами.</p></div>
+<div class="about-card" style="--ac:var(--c5)"><span class="a-ic"><svg class="ic"><use href="#i-shield"/></svg></span><h3>Согласованность</h3><p>Семь проверок CR: одна для критериев и шесть для альтернатив. Таблица Саати до n = 10, для больших порядков RI оценивается Монте-Карло с фиксированным зерном.</p></div>
+<div class="about-card" style="--ac:var(--c2)"><span class="a-ic"><svg class="ic"><use href="#i-history"/></svg></span><h3>Приложение и данные</h3><p>FastAPI + SQLite хранят каталог конфигураций, пользователей, сессии и историю. Фронтенд обращается к REST API, администратор управляет каталогом через ролевую модель доступа.</p></div>
+</div>
+</section>
+</main>
+<footer>
+<span>TechSelect · 2026</span>
+</footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cv = i => 'var(--c' + (i+1) + ')';
+const SHORT = ['Произв.','Цена','ОЗУ','SSD','Энерго','Апгрейд'];
+const PAIRS = []; for (let i=0;i<6;i++) for (let j=i+1;j<6;j++) PAIRS.push([i,j]);
+const VALUES = [1/9,1/8,1/7,1/6,1/5,1/4,1/3,1/2,1,2,3,4,5,6,7,8,9];
+const RI = {1:0,2:0,3:.58,4:.90,5:1.12,6:1.24,7:1.32,8:1.41,9:1.45,10:1.49};
+const METHODS = [
+  {key:'eigenvector', name:'Собственный вектор', hint:'A·w = λmax·w'},
+  {key:'column_sum', name:'Нормализация столбцов', hint:'среднее норм. строк'},
+  {key:'geometric_mean', name:'Среднее геометрическое', hint:'Crawford & Williams'}
+];
+const METHOD_NAME = Object.fromEntries(METHODS.map(m=>[m.key,m.name]));
+const PROFILES = {
+  balance:{name:'Баланс',w:[1,1,1,1,1,1]},
+  games:{name:'Игры',w:[.42,.15,.12,.11,.06,.14]},
+  work:{name:'Работа и учёба',w:[.24,.30,.18,.12,.08,.08]},
+  budget:{name:'Экономия',w:[.18,.50,.10,.08,.08,.06]},
+  future:{name:'На вырост',w:[.25,.12,.10,.08,.10,.35]}
+};
+const BUDGET_MAX = 400000;
+const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const state = {
+  token:localStorage.getItem('ts_token'), user:null, criteria:[], products:[],
+  vals:PAIRS.map(()=>1), budget:120000, method:'eigenvector',
+  result:null, prevResult:null, resultBudget:120000, lastPayload:null,
+  mtab:0, openRank:null, comparing:false
+};
+
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('ts_theme', t); } catch {}
+  $$('.theme-toggle').forEach(b=>{
+    b.querySelector('use').setAttribute('href', t==='dark' ? '#i-sun' : '#i-moon');
+    b.title = t==='dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+  });
+}
+function buildBrandArt(){
+  const svg = $('#brandArt'); if (!svg) return;
+  let h = '';
+  for (let i=0;i<6;i++) for (let j=0;j<6;j++){
+    const cls = i===j ? 'mx-d' : j>i ? ((j-i)%2 ? 'mx-u1' : 'mx-u2') : 'mx-l';
+    h += `<rect class="${cls}" x="${j*18}" y="${5+i*18}" width="16" height="16" rx="2"/>`;
+  }
+  h += '<path d="M118 60h26M138 54l8 6-8 6" stroke="var(--faint)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  [66,42,36,30,24,48].forEach((w,i)=>{
+    h += `<rect class="mx-track" x="160" y="${8+i*18}" width="72" height="10" rx="5"/>`;
+    h += `<rect x="160" y="${8+i*18}" width="${w}" height="10" rx="5" fill="${cv(i)}"/>`;
+  });
+  svg.innerHTML = h;
+}
+function toast(msg, type='info', action){
+  const el = document.createElement('div');
+  el.className = 'toast t-' + type;
+  const dur = action ? 6500 : 4200;
+  el.style.setProperty('--dur', dur + 'ms');
+  const icons = {success:'check',error:'warn',info:'info',warn:'warn'};
+  el.innerHTML = `<svg class="ic t-ic"><use href="#i-${icons[type]||'info'}"/></svg><div class="t-msg">${esc(msg)}</div>${action?`<button class="t-act">${esc(action.label)}</button>`:''}<button class="t-x" aria-label="Закрыть">×</button>`;
+  $('#toasts').appendChild(el);
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; clearTimeout(timer); el.classList.add('out'); setTimeout(()=>el.remove(), 240); };
+  const timer = setTimeout(close, dur);
+  el.querySelector('.t-x').onclick = close;
+  if (action) el.querySelector('.t-act').onclick = () => { action.fn(); close(); };
+}
+async function api(path, {method='GET', body, auth=true} = {}){
+  const h = {};
+  if (body !== undefined) h['Content-Type'] = 'application/json';
+  if (auth && state.token) h.Authorization = 'Bearer ' + state.token;
+  const r = await fetch(path, {method, headers:h, body: body !== undefined ? JSON.stringify(body) : undefined});
+  let data = null; try { data = await r.json(); } catch {}
+  if (r.status === 401 && auth){ forceLogout(); throw new Error((data && data.detail) || 'Требуется авторизация'); }
+  if (!r.ok){
+    const d = data && data.detail;
+    const msg = typeof d === 'string' ? d : Array.isArray(d) && d[0] && d[0].msg ? d[0].msg : 'Ошибка запроса (' + r.status + ')';
+    throw new Error(msg);
+  }
+  return data;
+}
+function forceLogout(){
+  state.token = null; localStorage.removeItem('ts_token'); state.user = null;
+  showLogin(); toast('Сессия истекла — войдите снова', 'warn');
+}
+function showLogin(){
+  $('#appView').classList.add('hidden'); $('#loginView').classList.remove('hidden');
+  setTimeout(()=>$('#loginUsername').focus(), 60);
+}
+
+/* ---------- клиентский предпросмотр AHP ---------- */
+function priorityVector(m, method){
+  const n = m.length; let w;
+  if (method === 'column_sum'){
+    const cs = Array(n).fill(0);
+    for (let j=0;j<n;j++) for (let i=0;i<n;i++) cs[j] += m[i][j];
+    w = Array(n).fill(0);
+    for (let i=0;i<n;i++){ let s=0; for (let j=0;j<n;j++) s += m[i][j]/cs[j]; w[i] = s/n; }
+  } else if (method === 'geometric_mean'){
+    w = m.map(row => Math.pow(row.reduce((p,x)=>p*x,1), 1/n));
+  } else {
+    let v = Array(n).fill(1/n);
+    for (let k=0;k<400;k++){
+      const nv = m.map(row => row.reduce((s,a,j)=>s+a*v[j],0));
+      const sum = nv.reduce((s,x)=>s+x,0);
+      const w2 = nv.map(x=>x/sum);
+      const d = w2.reduce((s,x,i)=>s+Math.abs(x-v[i]),0);
+      v = w2; if (d < 1e-13) break;
+    }
+    w = v;
+  }
+  const tot = w.reduce((s,x)=>s+x,0) || 1;
+  w = w.map(x=>x/tot);
+  const Av = m.map(row => row.reduce((s,a,j)=>s+a*w[j],0));
+  const lam = Av.reduce((s,x,i)=>s+x/(w[i]||1e-12),0)/n;
+  const ci = n<=2 ? 0 : Math.max(0,(lam-n)/(n-1));
+  const cr = n<=2 ? 0 : ci/(RI[n]||1.24);
+  return {w, lam, ci, cr};
+}
+function matrixFromVals(){
+  const m = Array.from({length:6},()=>Array(6).fill(1));
+  PAIRS.forEach(([i,j],k)=>{ const v = state.vals[k]; m[i][j]=v; m[j][i]=1/v; });
+  return m;
+}
+const s2v = s => s <= 0 ? 1 - s : 1/(1+s);
+const v2s = v => v >= 1 ? -(Math.round(v)-1) : Math.round(1/v)-1;
+const fmtVal = v => v >= 1 ? String(Math.round(v)) : '1/' + Math.round(1/v);
+
+/* ---------- UI сравнений ---------- */
+function buildMethodChips(){
+  $('#methodChips').innerHTML = METHODS.map(m=>
+    `<button class="method-btn ${state.method===m.key?'active':''}" data-method="${m.key}"><span class="m-r"></span><span><b>${esc(m.name)}</b><span>${esc(m.hint)}</span></span></button>`).join('');
+}
+function buildWeightsPreview(){
+  $('#weightsPreview').innerHTML = state.criteria.map((c,i)=>
+    `<div class="wrow"><span class="wlabel"><span class="dot" style="--cc:${cv(i)}"></span>${esc(c)}</span><div class="wbar"><i style="--cc:${cv(i)};width:16.7%"></i></div><span class="wval">16.7%</span></div>`).join('');
+}
+function buildPairs(){
+  $('#pairsList').innerHTML = PAIRS.map(([i,j],k)=>
+    `<div class="pair">
+      <div class="pair-head">
+        <span class="crit"><span class="dot" style="--cc:${cv(i)}"></span>${esc(state.criteria[i]||'')}</span>
+        <span class="pair-val" id="pv-${k}">＝</span>
+        <span class="crit">${esc(state.criteria[j]||'')}<span class="dot" style="--cc:${cv(j)}"></span></span>
+      </div>
+      <div class="slider-wrap"><input type="range" class="saati" min="-8" max="8" step="1" value="0" data-k="${k}" aria-label="Сравнение: ${esc(state.criteria[i])} и ${esc(state.criteria[j])}"></div>
+      <div class="pair-scale"><span>1/9</span><span>1/3</span><span>1</span><span>3</span><span>9</span></div>
+    </div>`).join('');
+}
+function buildMatrix(){
+  let html = '<tr><th></th>' + state.criteria.map((c,i)=>`<th><span class="m-dot" style="--cc:${cv(i)}"></span>${SHORT[i]}</th>`).join('') + '</tr>';
+  for (let i=0;i<6;i++){
+    html += `<tr><th><span class="m-dot" style="--cc:${cv(i)}"></span>${SHORT[i]}</th>`;
+    for (let j=0;j<6;j++){
+      if (i===j) html += '<td class="m-diag">1</td>';
+      else if (j<i) html += `<td class="m-rec" id="mr-${i}-${j}">1</td>`;
+      else {
+        const k = PAIRS.findIndex(([a,b])=>a===i&&b===j);
+        html += `<td><select class="m-sel" data-k="${k}" id="ms-${k}" aria-label="Сравнение ${SHORT[i]} и ${SHORT[j]}">${VALUES.map(v=>`<option value="${v}">${fmtVal(v)}</option>`).join('')}</select></td>`;
+      }
+    }
+    html += '</tr>';
+  }
+  $('#matrixTable').innerHTML = html;
+}
+function paintBadge(k){
+  const [i,j] = PAIRS[k], v = state.vals[k], el = $('#pv-'+k);
+  if (!el) return;
+  el.classList.remove('left','right');
+  if (v === 1){ el.textContent='＝'; el.style.removeProperty('--bc'); el.title='Критерии равноважны'; }
+  else if (v > 1){ const m=Math.round(v); el.textContent='◀ ×'+m; el.classList.add('left'); el.style.setProperty('--bc', cv(i)); el.title=(state.criteria[i]||'')+' важнее в '+m+' раз'; }
+  else { const m=Math.round(1/v); el.textContent='×'+m+' ▶'; el.classList.add('right'); el.style.setProperty('--bc', cv(j)); el.title=(state.criteria[j]||'')+' важнее в '+m+' раз'; }
+}
+function syncMatrix(k){
+  const [i,j] = PAIRS[k], v = state.vals[k];
+  const sel = $('#ms-'+k); if (sel) sel.value = String(v);
+  const rec = $('#mr-'+j+'-'+i); if (rec) rec.textContent = fmtVal(1/v);
+}
+function setVal(k, v){
+  state.vals[k] = v;
+  const sl = document.querySelector('.saati[data-k="'+k+'"]');
+  if (sl && +sl.value !== v2s(v)) sl.value = v2s(v);
+  paintBadge(k); syncMatrix(k); updatePreview();
+}
+function updatePreview(){
+  const {w, cr} = priorityVector(matrixFromVals(), state.method);
+  $$('#weightsPreview .wbar i').forEach((b,i)=>b.style.width=(w[i]*100).toFixed(1)+'%');
+  $$('#weightsPreview .wval').forEach((el,i)=>el.textContent=(w[i]*100).toFixed(1)+'%');
+  const badge = $('#crBadge');
+  badge.className = 'cr-badge ' + (cr<=.1?'ok':cr<=.2?'warn':'bad');
+  badge.innerHTML = '<span class="dot"></span>CR ' + cr.toFixed(3);
+  $('#crHint').textContent = cr<=.1 ? 'Сравнения согласованы' : cr<=.2 ? 'Согласованность пограничная' : 'Сравнения противоречивы — уточните оценки';
+}
+function applyProfile(key, silent){
+  const p = PROFILES[key]; if (!p) return;
+  const sum = p.w.reduce((s,x)=>s+x,0), w = p.w.map(x=>x/sum);
+  PAIRS.forEach(([i,j],k)=>{
+    const r = w[i]/w[j];
+    const v = VALUES.reduce((best,x)=>Math.abs(Math.log(x/r))<Math.abs(Math.log(best/r))?x:best,1);
+    state.vals[k] = v;
+    const sl = document.querySelector('.saati[data-k="'+k+'"]'); if (sl) sl.value = v2s(v);
+    paintBadge(k); syncMatrix(k);
+  });
+  $$('#profileChips .chip-btn').forEach(b=>b.classList.toggle('active', b.dataset.profile===key));
+  updatePreview();
+  if (!silent) toast('Профиль «'+p.name+'» применён — веса обновлены', 'success');
+}
+
+/* ---------- бюджет и допустимое множество ---------- */
+const admissible = () => state.products.filter(p=>p.price <= state.budget);
+function secondCheapest(){
+  const prices = state.products.map(p=>p.price).sort((a,b)=>a-b);
+  return prices.length >= 2 ? prices[1] : null;
+}
+function renderAxis(){
+  const dots = $('#axisDots');
+  dots.innerHTML = state.products.map(p=>{
+    const on = p.price <= state.budget;
+    return `<span class="axis-dot ${on?'on':''}" style="left:${(p.price/BUDGET_MAX*100).toFixed(2)}%" title="${esc(p.name)} — ${fmt(p.price)} ₽${on?'':' · вне бюджета'}"></span>`;
+  }).join('');
+  const pct = state.budget/BUDGET_MAX*100;
+  $('#axisFill').style.width = pct + '%';
+  const cut = $('#axisCut');
+  cut.style.left = pct + '%';
+  cut.dataset.label = state.budget >= 1000 ? Math.round(state.budget/1000)+' тыс' : state.budget+' ₽';
+  const n = admissible().length;
+  $('#axisChip').textContent = n + ' из ' + state.products.length + ' допустимы';
+  $('#statAdmissible').textContent = 'в бюджете: ' + n;
+}
+function setBudget(v, from){
+  state.budget = Math.max(0, Math.min(BUDGET_MAX, Math.round(v) || 0));
+  if (from !== 'num') $('#budgetInput').value = state.budget;
+  if (from !== 'range') $('#budgetRange').value = state.budget;
+  $$('#budgetPresets .chip-btn').forEach(b=>b.classList.toggle('active', +b.dataset.budget===state.budget));
+  renderAxis();
+  const n = admissible().length, need = secondCheapest(), hint = $('#budgetHint'), btn = $('#recommendBtn');
+  if (n < 2){
+    hint.className = 'hint warn';
+    hint.innerHTML = '<svg class="ic"><use href="#i-warn"/></svg>Допустимых альтернатив: ' + n + '. Нужно минимум две' + (need ? ' — от ' + fmt(need) + ' ₽' : '');
+    btn.disabled = true;
+  } else {
+    hint.className = 'hint';
+    hint.innerHTML = '<svg class="ic"><use href="#i-info"/></svg>Допустимых альтернатив: ' + n + ' · матрицы ' + n + '×' + n;
+    btn.disabled = false;
+  }
+}
+function showRecommendAlert(msg, offer){
+  const al = $('#recommendAlert');
+  al.classList.remove('hidden');
+  al.innerHTML = '<svg class="ic"><use href="#i-warn"/></svg><div>' + esc(msg) +
+    (offer ? '<br><button class="btn btn-sm" id="setMinBtn" style="margin-top:6px">Установить ' + fmt(offer) + ' ₽</button>' : '') + '</div>';
+  const b = $('#setMinBtn');
+  if (b) b.onclick = () => { setBudget(offer); al.classList.add('hidden'); };
+}
+
+/* ---------- подбор ---------- */
+async function recommend(){
+  $('#recommendAlert').classList.add('hidden');
+  const n = admissible().length;
+  if (n < 2){
+    const need = secondCheapest();
+    const msg = 'При бюджете ' + fmt(state.budget) + ' ₽ допустимых конфигураций: ' + n + '. Для попарного сравнения нужно минимум две.';
+    showRecommendAlert(msg, need); toast(msg, 'error'); return;
+  }
+  const btn = $('#recommendBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Расчёт AHP…';
+  try {
+    const comparisons = PAIRS.map(([i,j],k)=>({i, j, value: state.vals[k]}));
+    const payload = {budget: state.budget, comparisons, method: state.method};
+    const res = await api('/api/recommend', {method:'POST', body:payload});
+    state.prevResult = state.result;
+    state.result = res; state.resultBudget = state.budget; state.lastPayload = payload;
+    state.mtab = 0; state.openRank = null;
+    $('#compareWrap').innerHTML = '';
+    renderResult(res);
+    $('#result').classList.remove('hidden');
+    requestAnimationFrame(()=>$('#result').scrollIntoView({behavior:'smooth'}));
+    toast('Победитель: ' + res.best.name + ' · v = ' + res.best.priority.toFixed(4), 'success');
+    loadHistory();
+  } catch(e){
+    toast(e.message, 'error');
+    showRecommendAlert(e.message, admissible().length < 2 ? secondCheapest() : null);
+  } finally {
+    btn.disabled = admissible().length < 2;
+    btn.innerHTML = '<svg class="ic"><use href="#i-calc"/></svg>Рассчитать рейтинг';
+  }
+}
+
+function specChips(p){
+  return [p.cpu, p.gpu, (p.ram_gb||'—')+' ГБ ОЗУ', (p.ssd_gb||'—')+' ГБ SSD', (p.power_w||0)+' Вт']
+    .map(x=>`<span class="spec">${esc(x)}</span>`).join('');
+}
+function renderResult(res){
+  const best = res.best, c = res.consistency;
+  $('#sumName').textContent = best.name;
+  $('#sumPrice').textContent = fmt(best.price) + ' ₽';
+  $('#sumScore').textContent = best.priority.toFixed(4);
+  $('#sumCr').innerHTML = '<span class="cr-badge ' + (c.acceptable?'ok':'warn') + '"><span class="dot"></span>CR ' + c.cr.toFixed(3) + '</span>';
+  $('#methodChip').textContent = METHOD_NAME[res.method] || res.method;
+  $('#selIdChip').textContent = 'подбор #' + res.selection_id;
+  $('#altCountChip').textContent = 'm = ' + res.alternatives.length;
+
+  const contrib = res.criteria.map((cr,j)=>({j, val: cr.weight * (best.local[j]||0)}));
+  const total = contrib.reduce((s,x)=>s+x.val,0) || 1;
+  $('#winnerCard').innerHTML = `
+    <div class="win-top">
+      <span class="win-medal"><svg class="ic" style="width:26px;height:26px"><use href="#i-trophy"/></svg></span>
+      <div class="win-main">
+        <h3>${esc(best.name)}</h3>
+        <div class="win-specs">${specChips(best)}</div>
+      </div>
+      <div class="win-score"><div class="p">${best.priority.toFixed(4)}</div><div class="k">глобальный приоритет</div>
+        <div class="mono" style="font-size:13px;color:var(--amber);margin-top:6px">${fmt(best.price)} ₽</div></div>
+    </div>
+    <div class="contrib">
+      <div class="contrib-head"><span>Вклад критериев · w<sub>j</sub> · S<sub>ij</sub></span><span>Σ = ${total.toFixed(4)}</span></div>
+      <div class="contrib-bar">${contrib.map(x=>`<i style="--cc:${cv(x.j)};width:${(x.val/total*100).toFixed(2)}%" title="${esc(res.criteria[x.j].name)}: ${x.val.toFixed(4)}"></i>`).join('')}</div>
+      <div class="contrib-legend">${contrib.map(x=>`<span><i class="dot" style="--cc:${cv(x.j)}"></i>${esc(SHORT[x.j])} <b>${(x.val/total*100).toFixed(1)}%</b></span>`).join('')}</div>
+    </div>`;
+
+  renderRanking(res);
+  renderWeightsChart(res);
+  renderConsistency(res);
+  renderMatrixTabs(res);
+  renderHeat(res);
+  renderScoreMatrix(res);
+  renderReversal(res);
+}
+function renderRanking(res){
+  const max = Math.max(...res.alternatives.map(a=>a.priority)) || 1;
+  $('#rankList').innerHTML = res.alternatives.map((a,idx)=>{
+    const medal = idx===0?'':idx===1?'s2':idx===2?'s3':'';
+    const detail = `<div class="rank-detail hidden" data-detail="${a.id}">
+      <div class="rd-grid">${res.criteria.map((cr,j)=>{
+        const lv = a.local[j]||0, contr = lv*cr.weight;
+        return `<div class="rd-cell"><div class="k"><span class="dot" style="--cc:${cv(j)}"></span>${esc(SHORT[j])}</div>
+          <div class="b"><i style="--cc:${cv(j)};width:${(lv*100).toFixed(1)}%"></i></div>
+          <div class="n">s=${lv.toFixed(3)} · +${contr.toFixed(4)}</div></div>`;
+      }).join('')}</div>
+      <div class="rd-specs">${specChips(a)}<span class="spec">оценки: ${(a.scores||[]).join(' / ')}</span></div>
+    </div>`;
+    return `<div class="rank-row ${idx===0?'top':''}" data-id="${a.id}" role="button" tabindex="0" style="animation-delay:${Math.min(idx*25,300)}ms">
+      <span class="rank-medal ${medal}">${a.rank}</span>
+      <span class="rank-name"><b>${esc(a.name)}</b><span>${esc(a.cpu)} · ${esc(a.gpu)}</span></span>
+      <span class="rank-price">${fmt(a.price)} ₽</span>
+      <span class="rank-prio"><span class="pb"><i style="width:${(a.priority/max*100).toFixed(1)}%"></i></span><b>${a.priority.toFixed(4)}</b></span>
+      <svg class="ic rank-chev" style="width:16px;height:16px"><use href="#i-chevron"/></svg>
+    </div>${detail}`;
+  }).join('');
+}
+function toggleRank(id){
+  const row = document.querySelector('.rank-row[data-id="'+id+'"]');
+  const det = document.querySelector('.rank-detail[data-detail="'+id+'"]');
+  if (!row || !det) return;
+  const open = det.classList.contains('hidden');
+  $$('.rank-detail').forEach(d=>d.classList.add('hidden'));
+  $$('.rank-row').forEach(r=>r.classList.remove('open'));
+  if (open){ det.classList.remove('hidden'); row.classList.add('open'); state.openRank = id; }
+  else state.openRank = null;
+}
+function renderWeightsChart(res){
+  $('#weightsChart').innerHTML = res.criteria.map((cr,i)=>
+    `<div class="wrow"><span class="wlabel"><span class="dot" style="--cc:${cv(i)}"></span>${esc(cr.name)}</span><div class="wbar"><i style="--cc:${cv(i)};width:0%"></i></div><span class="wval">${(cr.weight*100).toFixed(1)}%</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    $$('#weightsChart .wbar i').forEach((b,i)=>b.style.width=(res.criteria[i].weight*100).toFixed(1)+'%');
+  }));
+  const c = res.consistency;
+  $('#lamVal').textContent = c.lambda_max.toFixed(4);
+  $('#ciVal').textContent = c.ci.toFixed(4);
+  $('#riVal').textContent = c.ri.toFixed(3);
+  $('#crVal').textContent = c.cr.toFixed(4);
+  $('#consBadge').innerHTML = c.acceptable
+    ? '<span class="cr-badge ok"><span class="dot"></span>Матрица критериев согласована</span>'
+    : '<span class="cr-badge warn"><span class="dot"></span>CR &gt; 0.1 — оценки стоит уточнить</span>';
+}
+function consCard(name, o, color){
+  const pct = Math.min(100, o.cr/0.2*100);
+  return `<div class="cons-card" style="--cc:${color}">
+    <div class="cc-h"><b>${esc(name)}</b><span class="cr-badge ${o.acceptable?'ok':'bad'}"><span class="dot"></span>${o.cr.toFixed(3)}</span></div>
+    <div class="cc-vals"><span>λmax <b>${o.lambda_max.toFixed(3)}</b></span><span>CI <b>${o.ci.toFixed(4)}</b></span><span>RI <b>${o.ri.toFixed(3)}</b></span><span>порог <b>0.100</b></span></div>
+    <div class="cc-meter ${o.acceptable?'':'bad'}"><i style="width:${pct.toFixed(1)}%"></i></div>
+  </div>`;
+}
+function renderConsistency(res){
+  let html = consCard('Критерии · 6×6', res.consistency, 'var(--primary)');
+  html += res.alternatives_consistency.map((o,j)=>consCard(o.criterion, o, cv(j))).join('');
+  $('#consGrid').innerHTML = html;
+}
+function renderMatrixTabs(res){
+  const tabs = ['Критерии 6×6', ...res.criteria.map(c=>c.name)];
+  $('#mtabs').innerHTML = tabs.map((t,i)=>
+    `<button class="chip-btn ${state.mtab===i?'active':''}" data-mtab="${i}">${i>0?`<span class="dot" style="--cc:${cv(i-1)}"></span>`:''}${esc(t)}</button>`).join('');
+}
+function heatStyle(v){
+  if (Math.abs(v-1) < 1e-9) return 'background:var(--surface2);color:var(--faint)';
+  const t = Math.min(1, Math.abs(Math.log(v))/Math.log(9));
+  const c = v > 1 ? 'var(--c1)' : 'var(--c2)';
+  return `background:color-mix(in srgb, ${c} ${(10+t*40).toFixed(0)}%, var(--surface));color:var(--text)`;
+}
+function renderHeat(res){
+  const wrap = $('#heatWrap'), legend = $('#heatLegend');
+  if (state.mtab === 0){
+    const M = res.criteria_matrix, n = M.length;
+    let h = '<table class="heat"><tr><th class="rowh"></th>' + state.criteria.map((c,i)=>`<th><span class="m-dot" style="--cc:${cv(i)}"></span>${SHORT[i]}</th>`).join('') + '</tr>';
+    for (let i=0;i<n;i++){
+      h += `<tr><th class="rowh"><span class="m-dot" style="--cc:${cv(i)}"></span>${SHORT[i]}</th>`;
+      for (let j=0;j<n;j++) h += i===j ? '<td class="diag">1</td>' : `<td style="${heatStyle(M[i][j])}" title="${esc(state.criteria[i])} / ${esc(state.criteria[j])} = ${fmtVal(M[i][j])}">${fmtVal(M[i][j])}</td>`;
+      h += '</tr>';
+    }
+    wrap.innerHTML = h + '</table>';
+    legend.innerHTML = state.criteria.map((c,i)=>`<span><i style="background:${cv(i)}"></i>${esc(c)}</span>`).join('');
+  } else {
+    const j = state.mtab - 1, M = res.alternatives_matrices[j], alts = res.alternatives, m = M.length;
+    let h = '<table class="heat"><tr><th class="rowh"></th>' + alts.map((a,i)=>`<th title="${esc(a.name)}">${i+1}</th>`).join('') + '</tr>';
+    for (let i=0;i<m;i++){
+      h += `<tr><th class="rowh" title="${esc(alts[i].name)}">${i+1}</th>`;
+      for (let k=0;k<m;k++) h += i===k ? '<td class="diag">1</td>' : `<td style="${heatStyle(M[i][k])}" title="${esc(alts[i].name)} / ${esc(alts[k].name)} = ${fmtVal(M[i][k])}">${fmtVal(M[i][k])}</td>`;
+      h += '</tr>';
+    }
+    wrap.innerHTML = h + '</table>';
+    legend.innerHTML = alts.map((a,i)=>`<span><i style="background:${cv(j)};opacity:.55"></i>${i+1} — ${esc(a.name)}</span>`).join('');
+  }
+}
+function renderScoreMatrix(res){
+  const alts = res.alternatives;
+  const maxes = res.criteria.map((_,j)=>Math.max(...alts.map(a=>a.local[j]||0)) || 1);
+  let h = '<table class="score-table"><tr><th>Альтернатива</th>' + res.criteria.map((c,i)=>`<th><span class="m-dot" style="--cc:${cv(i)}"></span>${esc(SHORT[i])}</th>`).join('') + '<th>v = S·w</th></tr>';
+  alts.forEach(a=>{
+    h += `<tr><td title="${esc(a.name)}">${a.rank}. ${esc(a.name)}</td>`;
+    res.criteria.forEach((c,j)=>{
+      const v = a.local[j]||0, t = v/maxes[j];
+      h += `<td style="background:color-mix(in srgb, ${cv(j)} ${(t*44).toFixed(0)}%, var(--surface))">${v.toFixed(3)}</td>`;
+    });
+    h += `<td class="v">${a.priority.toFixed(4)}</td></tr>`;
+  });
+  $('#scoreWrap').innerHTML = h + '</table>';
+}
+function renderReversal(res){
+  const panel = $('#reversalPanel'), prev = state.prevResult;
+  if (!prev || !prev.alternatives){ panel.classList.add('hidden'); panel.innerHTML=''; return; }
+  const oldIds = new Set(prev.alternatives.map(a=>a.id));
+  const newIds = new Set(res.alternatives.map(a=>a.id));
+  const oldOrder = prev.alternatives.filter(a=>newIds.has(a.id)).map(a=>a.id);
+  const newOrder = res.alternatives.filter(a=>oldIds.has(a.id)).map(a=>a.id);
+  if (oldOrder.length < 2 || oldOrder.join()===newOrder.join()){ panel.classList.add('hidden'); panel.innerHTML=''; return; }
+  const oldPos = Object.fromEntries(oldOrder.map((id,i)=>[id,i+1]));
+  const newPos = Object.fromEntries(newOrder.map((id,i)=>[id,i+1]));
+  const moved = res.alternatives.filter(a=>oldPos[a.id] && oldPos[a.id]!==newPos[a.id]);
+  panel.classList.remove('hidden');
+  panel.innerHTML = `<div class="panel" style="padding:18px;border-color:color-mix(in srgb,var(--amber) 34%,transparent)">
+    <div class="panel-head"><div><h3 style="display:flex;gap:9px;align-items:center"><svg class="ic" style="width:17px;height:17px;color:var(--amber)"><use href="#i-swap"/></svg>Обнаружена реверсия рангов.</h3>
+    <p class="sub" style="font-size:12.5px">Бюджет изменён с ${fmt(prev.budget)} ₽ на ${fmt(res.budget)} ₽ — состав допустимых альтернатив изменился, локальные приоритеты перенормировались, и относительный порядок общих конфигураций стал другим. Сравнение ведётся только по альтернативам, присутствующим в обоих расчётах.</p></div></div>
+    <div class="rev-list">${moved.map(a=>`<div class="rev-item"><span class="dot" style="--cc:var(--amber)"></span><b>${esc(a.name)}</b><span class="rev-move">${oldPos[a.id]} → ${newPos[a.id]}</span></div>`).join('')}</div>
+  </div>`;
+}
+async function compareMethods(){
+  if (!state.lastPayload || state.comparing) return;
+  state.comparing = true;
+  const btn = $('#compareBtn'), old = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = '<span class="spin dark"></span>Три расчёта…';
+  $('#compareWrap').innerHTML = '';
+  try {
+    const results = [];
+    for (const m of METHODS){
+      results.push(await api('/api/recommend', {method:'POST', body:{...state.lastPayload, method:m.key}}));
+    }
+    const base = results[0].alternatives;
+    const rankMaps = results.map(r=>Object.fromEntries(r.alternatives.map(a=>[a.id,a.rank])));
+    let h = '<div style="overflow-x:auto"><table class="cmp-table"><tr><th>Альтернатива</th>' + METHODS.map(m=>`<th title="${esc(m.name)}">${esc(m.name.split(' ')[0])}</th>`).join('') + '</tr>';
+    let diffs = 0;
+    base.forEach(a=>{
+      const ranks = rankMaps.map(rm=>rm[a.id]);
+      const same = ranks.every(r=>r===ranks[0]);
+      if (!same) diffs++;
+      h += `<tr><td>${esc(a.name)}</td>${ranks.map(r=>`<td class="${same?'':'diff'}">${r}</td>`).join('')}</tr>`;
+    });
+    h += '</table></div>';
+    h += diffs === 0
+      ? '<div class="hint" style="color:var(--green);margin-top:10px"><svg class="ic"><use href="#i-check"/></svg>Ранжирование совпадает во всех трёх методах — результат устойчив.</div>'
+      : '<div class="hint warn" style="margin-top:10px"><svg class="ic"><use href="#i-warn"/></svg>Расхождения по ' + diffs + ' альтернативам: методы по-разному обрабатывают несогласованность.</div>';
+    $('#compareWrap').innerHTML = h;
+    loadHistory();
+    toast('Сравнение трёх методов выполнено', 'success');
+  } catch(e){
+    $('#compareWrap').innerHTML = '<div class="alert alert-error" style="font-size:12px"><svg class="ic"><use href="#i-warn"/></svg>'+esc(e.message)+'</div>';
+    toast(e.message, 'error');
+  } finally {
+    state.comparing = false; btn.disabled = false; btn.innerHTML = old;
+  }
+}
+
+/* ---------- экспорт ---------- */
+async function copyResult(){
+  const r = state.result; if (!r) return;
+  const lines = ['TechSelect — рейтинг конфигураций ПК (AHP)',
+    'Бюджет: ' + fmt(r.budget) + ' ₽ · Метод: ' + (METHOD_NAME[r.method]||r.method) + ' · Альтернатив: ' + r.alternatives.length, ''];
+  r.alternatives.forEach(a=>lines.push(a.rank + '. ' + a.name + ' — ' + fmt(a.price) + ' ₽ · v = ' + a.priority.toFixed(4)));
+  lines.push('', 'Веса критериев: ' + r.criteria.map(c=>c.name + ' ' + (c.weight*100).toFixed(1) + '%').join(' · '));
+  lines.push('CR критериев: ' + r.consistency.cr.toFixed(4) + ' (λmax ' + r.consistency.lambda_max.toFixed(4) + ', CI ' + r.consistency.ci.toFixed(4) + ')');
+  lines.push('CR матриц альтернатив: ' + r.alternatives_consistency.map(o=>o.criterion + ' ' + o.cr.toFixed(3)).join(' · '));
+  const text = lines.join('\n');
+  try { await navigator.clipboard.writeText(text); toast('Рейтинг скопирован в буфер', 'success'); }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('Рейтинг скопирован в буфер', 'success'); }
+    catch { toast('Не удалось скопировать', 'error'); }
+    ta.remove();
+  }
+}
+function download(name, content, type){
+  const blob = new Blob([content], {type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+function downloadJSON(){
+  const r = state.result; if (!r) return;
+  download('techselect-ahp-' + r.selection_id + '.json', JSON.stringify(r, null, 2), 'application/json');
+  toast('JSON-файл сохранён', 'success');
+}
+function downloadCSV(){
+  const r = state.result; if (!r) return;
+  const head = ['rank','name','price','priority',...r.criteria.map(c=>c.name)];
+  const rows = r.alternatives.map(a=>[a.rank, '"'+a.name.replace(/"/g,'""')+'"', a.price, a.priority.toFixed(6), ...(a.local||[]).map(x=>x.toFixed(6))].join(';'));
+  download('techselect-rating-' + r.selection_id + '.csv', '\ufeff' + [head.join(';'), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
+  toast('CSV рейтинга сохранён', 'success');
+}
+
+/* ---------- история ---------- */
+function parseDate(s){
+  const d = new Date(String(s).replace(' ','T') + 'Z');
+  return isNaN(d) ? s : d.toLocaleString('ru-RU', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
+}
+async function loadHistory(){ try { renderHistory(await api('/api/history')); } catch {} }
+function renderHistory(rows){
+  const list = $('#historyList'), empty = $('#historyEmpty');
+  if (!rows.length){ list.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  list.innerHTML = rows.map((r,i)=>{
+    const pct = Math.min(100, r.top_price / Math.max(1,r.budget) * 100);
+    return `<div class="hrow" style="animation-delay:${i*30}ms">
+      <span class="h-id mono">#${r.id}</span>
+      <span class="h-date">${esc(parseDate(r.created_at))}</span>
+      <span class="h-name">${esc(r.top_name)}</span>
+      <span class="h-money mono">${fmt(r.top_price)} <span class="dim">/ ${fmt(r.budget)} ₽</span></span>
+      <div class="h-bar"><i style="width:${pct}%"></i></div>
+      <span class="h-score mono">${r.score.toFixed(3)}</span>
+      <button class="btn btn-icon btn-ghost" data-restore="${r.id}" title="Открыть сохранённый подбор"><svg class="ic"><use href="#i-refresh"/></svg></button>
+    </div>`;
+  }).join('');
+}
+async function restoreSelection(id){
+  try {
+    const res = await api('/api/history/' + id);
+    state.prevResult = state.result;
+    state.result = res; state.resultBudget = res.budget;
+    state.lastPayload = null; state.mtab = 0;
+    $('#compareWrap').innerHTML = '';
+    renderResult(res);
+    $('#result').classList.remove('hidden');
+    requestAnimationFrame(()=>$('#result').scrollIntoView({behavior:'smooth'}));
+    toast('Подбор #' + id + ' восстановлен из истории', 'success');
+  } catch(e){ toast(e.message, 'error'); }
+}
+async function loadCatalog(){
+  const data = await api('/api/catalog');
+  state.products = data.products; state.criteria = data.criteria;
+  $('#statProducts').textContent = data.products.length;
+  buildMethodChips(); buildWeightsPreview(); buildPairs(); buildMatrix();
+  applyProfile('balance', true);
+  setBudget(state.budget);
+}
+
+/* ---------- вход ---------- */
+async function enterApp(){
+  const me = await api('/api/me');
+  state.user = me;
+  $('#userName').textContent = me.display_name;
+  $('#userAva').textContent = (me.display_name||'U').trim()[0].toUpperCase();
+  const rb = $('#userRole');
+  rb.textContent = me.role === 'admin' ? 'Админ' : 'Пользователь';
+  rb.className = 'role-badge ' + (me.role === 'admin' ? 'role-admin' : 'role-user');
+  $('#adminLink').classList.toggle('hidden', me.role !== 'admin');
+  $('#loginView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+  try { await loadCatalog(); } catch(e){ toast('Каталог: ' + e.message, 'error'); }
+  loadHistory();
+}
+function fillDemo(u,p){
+  $('#loginUsername').value = u; $('#loginPassword').value = p;
+  $('#loginPassword').type = 'text';
+  $('#loginTogglePw').querySelector('use').setAttribute('href','#i-eye-off');
+  $('#loginBtn').focus();
+}
+
+/* ---------- слушатели ---------- */
+function initListeners(){
+  $$('.theme-toggle').forEach(b=>b.onclick = ()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+  $('#loginForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const btn = $('#loginBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Вход…';
+    $('#loginError').classList.add('hidden');
+    try {
+      const data = await api('/api/login', {method:'POST', auth:false, body:{username: $('#loginUsername').value.trim(), password: $('#loginPassword').value}});
+      state.token = data.token; localStorage.setItem('ts_token', data.token);
+      await enterApp();
+      toast('Добро пожаловать, ' + data.display_name + '!', 'success');
+    } catch(err){
+      const el = $('#loginError'); el.textContent = err.message; el.classList.remove('hidden');
+    } finally { btn.disabled = false; btn.textContent = 'Войти'; }
+  });
+  $('#loginTogglePw').onclick = () => {
+    const inp = $('#loginPassword'), show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    $('#loginTogglePw').querySelector('use').setAttribute('href', show ? '#i-eye-off' : '#i-eye');
+  };
+  $('#demoAdmin').onclick = () => fillDemo('user1','User123!');
+  $('#demoUser').onclick = () => fillDemo('user2','User456!');
+  $('#logoutBtn').onclick = async () => {
+    try { await api('/api/logout', {method:'POST'}); } catch {}
+    state.token = null; localStorage.removeItem('ts_token'); state.user = null;
+    state.result = null; state.prevResult = null;
+    $('#result').classList.add('hidden');
+    showLogin(); toast('Вы вышли из системы', 'info');
+  };
+  $('#navResult').addEventListener('click', e=>{
+    if ($('#result').classList.contains('hidden')){
+      e.preventDefault(); toast('Сначала выполните расчёт рейтинга', 'info');
+      $('#build').scrollIntoView({behavior:'smooth'});
+    }
+  });
+  $('#budgetInput').addEventListener('input', e=>setBudget(+e.target.value, 'num'));
+  $('#budgetInput').addEventListener('change', ()=>setBudget(state.budget));
+  $('#budgetRange').addEventListener('input', e=>setBudget(+e.target.value, 'range'));
+  $('#budgetPresets').addEventListener('click', e=>{
+    const b = e.target.closest('[data-budget]'); if (b) setBudget(+b.dataset.budget);
+  });
+  $('#profileChips').addEventListener('click', e=>{
+    const b = e.target.closest('[data-profile]'); if (b) applyProfile(b.dataset.profile);
+  });
+  $('#methodChips').addEventListener('click', e=>{
+    const b = e.target.closest('[data-method]'); if (!b) return;
+    state.method = b.dataset.method;
+    $$('#methodChips .method-btn').forEach(x=>x.classList.toggle('active', x===b));
+    updatePreview();
+    toast('Метод приоритетов: ' + METHOD_NAME[state.method], 'info');
+  });
+  $('#viewToggle').addEventListener('click', e=>{
+    const b = e.target.closest('[data-view]'); if (!b) return;
+    $$('#viewToggle .chip-btn').forEach(x=>x.classList.toggle('active', x===b));
+    $('#pairsList').classList.toggle('hidden', b.dataset.view !== 'sliders');
+    $('#matrixWrap').classList.toggle('hidden', b.dataset.view !== 'matrix');
+  });
+  $('#resetPairs').onclick = () => { applyProfile('balance', true); toast('Сравнения сброшены к равноважным', 'info'); };
+  $('#pairsList').addEventListener('input', e=>{
+    const k = e.target.dataset.k; if (k !== undefined) setVal(+k, s2v(+e.target.value));
+  });
+  $('#matrixTable').addEventListener('change', e=>{
+    const k = e.target.dataset.k; if (k !== undefined) setVal(+k, parseFloat(e.target.value));
+  });
+  $('#recommendBtn').onclick = recommend;
+  $('#copyBtn').onclick = copyResult;
+  $('#csvBtn').onclick = downloadCSV;
+  $('#jsonBtn').onclick = downloadJSON;
+  $('#compareBtn').onclick = compareMethods;
+  $('#tuneBtn').onclick = () => $('#build').scrollIntoView({behavior:'smooth'});
+  $('#rankList').addEventListener('click', e=>{
+    const row = e.target.closest('.rank-row'); if (row) toggleRank(+row.dataset.id);
+  });
+  $('#rankList').addEventListener('keydown', e=>{
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('.rank-row'); if (row){ e.preventDefault(); toggleRank(+row.dataset.id); }
+  });
+  $('#mtabs').addEventListener('click', e=>{
+    const b = e.target.closest('[data-mtab]'); if (!b || !state.result) return;
+    state.mtab = +b.dataset.mtab;
+    renderMatrixTabs(state.result); renderHeat(state.result);
+  });
+  $('#historyList').addEventListener('click', e=>{
+    const b = e.target.closest('[data-restore]'); if (b) restoreSelection(+b.dataset.restore);
+  });
+  const nav = $('#topnav');
+  addEventListener('scroll', ()=>nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+  const io = new IntersectionObserver(es=>es.forEach(en=>{
+    if (en.isIntersecting) $$('.nav-links a').forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+  }), {rootMargin:'-35% 0px -55% 0px'});
+  ['build','result','history','model','about'].forEach(id=>{ const el = document.getElementById(id); if (el) io.observe(el); });
+}
+
+(async () => {
+  applyTheme(document.documentElement.dataset.theme || 'light');
+  buildBrandArt();
+  initListeners();
+  if (state.token){
+    try { await enterApp(); }
+    catch { state.token = null; localStorage.removeItem('ts_token'); showLogin(); }
+  } else showLogin();
+  $('#boot').classList.add('hidden');
+})();
+})();
+</script>
+</body>
+</html>
